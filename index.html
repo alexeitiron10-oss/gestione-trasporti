@@ -1,29 +1,52 @@
 <!DOCTYPE html><html lang="it"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TIRON TRANSPORT</title>
+<title>TIRON TRASPORT</title>
 <style>
-*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#0d0d0d;color:#fff}
-header{background:linear-gradient(135deg,#000,#3a2a00);padding:26px 16px;text-align:center;border-bottom:3px solid gold}
-h1{margin:0;color:gold;letter-spacing:2px}
-button{background:gold;border:0;padding:14px 18px;border-radius:12px;font-weight:bold;font-size:16px;cursor:pointer}
-main{max-width:720px;margin:auto;padding:16px 16px 40px}
+*{box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{margin:0;color:#fff;min-height:100vh;background:
+radial-gradient(circle at 15% 0%,rgba(255,190,0,.28),transparent 35%),
+radial-gradient(circle at 90% 20%,rgba(0,220,255,.16),transparent 32%),
+linear-gradient(160deg,#050505,#101008 55%,#000)}
+header{padding:34px 16px 26px;text-align:center;position:relative;overflow:hidden;
+background:linear-gradient(135deg,rgba(255,190,0,.16),rgba(0,0,0,.2));
+border-bottom:1px solid rgba(255,200,0,.65);box-shadow:0 0 35px rgba(255,190,0,.35)}
+h1{margin:0;font-size:36px;letter-spacing:4px;font-weight:900;
+background:linear-gradient(90deg,#fff3b0,#ffc400,#fff,#ff9500);
+-webkit-background-clip:text;background-clip:text;color:transparent;
+filter:drop-shadow(0 0 12px rgba(255,190,0,.75))}
+#meseTitolo{color:#ffe27a;letter-spacing:2px;text-transform:uppercase;font-size:13px}
+button{background:linear-gradient(90deg,#ff9500,#ffd60a,#ff9500);background-size:200% 100%;
+border:0;padding:15px 22px;border-radius:999px;font-weight:900;letter-spacing:1px;font-size:16px;cursor:pointer;color:#111;
+box-shadow:0 0 22px rgba(255,190,0,.65);animation:shine 2.5s linear infinite}
+button:active{transform:scale(.96)}
+@keyframes shine{to{background-position:200% 0}}
+main{max-width:720px;margin:auto;padding:18px 16px 44px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.card{background:#1a1a17;border:1px solid #6b5a1e;border-radius:26px;padding:20px;margin:10px 0}
-.grid .card{margin:0;min-height:125px;cursor:pointer}.grid .card:active{transform:scale(.97)}
-.big{font-size:34px;margin-top:14px}
+.card{background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.02));
+border:1px solid rgba(255,200,0,.45);border-radius:28px;padding:20px;margin:10px 0;
+backdrop-filter:blur(14px);box-shadow:0 12px 35px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.18)}
+.grid .card{margin:0;min-height:128px;cursor:pointer;transition:.18s}
+.grid .card:active{transform:scale(.96);box-shadow:0 0 28px rgba(255,190,0,.55)}
+.big{font-size:34px;margin-top:14px;font-weight:900;color:#ffd60a;text-shadow:0 0 16px rgba(255,190,0,.55)}
 .azioni{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
-.azioni .card{margin:0;padding:16px 4px;text-align:center;cursor:pointer;border-radius:22px}
-.azioni .ico{font-size:40px}.azioni b{display:block;margin-top:8px;font-size:15px}
-input{width:100%;padding:13px;margin:6px 0;border-radius:10px;border:1px solid #555;background:#000;color:#fff;font-size:16px}
+.azioni .card{margin:0;padding:18px 4px;text-align:center;cursor:pointer;border-radius:24px;transition:.18s}
+.azioni .card:active{transform:scale(.94);box-shadow:0 0 28px rgba(255,190,0,.6)}
+.azioni .ico{font-size:42px;filter:drop-shadow(0 0 10px rgba(255,190,0,.65))}
+.azioni b{display:block;margin-top:8px;font-size:15px;letter-spacing:.5px}
+input{width:100%;padding:14px;margin:6px 0;border-radius:14px;border:1px solid rgba(255,200,0,.45);
+background:rgba(0,0,0,.65);color:#fff;font-size:16px;outline:none}
+input:focus{border-color:#ffd60a;box-shadow:0 0 16px rgba(255,190,0,.5)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.item{padding:14px 0;border-bottom:1px solid #333;line-height:1.6}
-.del{background:#c0392b;color:#fff;padding:6px 10px;float:right}
-.pos{color:#2ecc71}.neg{color:#ff6b6b}#status{text-align:center;color:#2ecc71}
+.item{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.14);line-height:1.6}
+.del{background:linear-gradient(90deg,#ff3b30,#ff9500);color:#fff;padding:6px 11px;float:right;box-shadow:none;animation:none}
+.pos{color:#2eff8f}.neg{color:#ff6b6b}
+#status{text-align:center;color:#2eff8f;text-shadow:0 0 12px rgba(46,255,143,.6)}
 .panel{display:none}#meseScelto{display:none}
+h3{color:#ffd60a;letter-spacing:1px}
 .confetti{position:fixed;top:-10px;width:10px;height:16px;background:gold;z-index:99;animation:fall 2.5s linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 </style></head><body>
-<header><h1>🚛 TIRON TRANSPORT</h1><p id="meseTitolo"></p>
+<header><h1>🚛 TIRON TRASPORT</h1><p id="meseTitolo"></p>
 <button onclick="boom()">🔥 ANDIAMO A SPACCARE</button></header>
 <main><p id="status">Connessione...</p>
 
