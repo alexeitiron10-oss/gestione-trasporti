@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gestione Trasporti</title>
+<style>
+body{font-family:Arial,sans-serif;background:#111;color:#fff;margin:0;padding:15px}
+h1{font-size:24px} .card{background:#1e1e1e;padding:15px;border-radius:14px;margin:12px 0}
+input,select,button{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:0;box-sizing:border-box;font-size:16px}
+button{background:#22c55e;color:#fff;font-weight:bold} .red{background:#dc2626}.gray{background:#444}
+.row{background:#292929;padding:10px;border-radius:10px;margin:8px 0}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.tabs button{padding:10px 2px;font-size:13px}
+.hidden{display:none}.tot{font-size:20px;font-weight:bold}.warn{color:#facc15}.bad{color:#f87171}
+</style>
+</head>
+<body>
+<h1>🚛 Gestione Trasporti</h1>
+<button onclick="notifiche()">🔔 Attiva notifiche scadenze</button>
+<div class="tabs">
+<button onclick="show('home')">Home</button><button onclick="show('viaggi')">Viaggi</button>
+<button onclick="show('spese')">Spese</button><button onclick="show('incassi')">Incassi</button>
+<button onclick="show('scadenze')">Scadenze</button>
+</div>
+
+<section id="home" class="card"><h2>Home</h2><div id="totals"></div><h3>Scadenze vicine</h3><div id="near"></div></section>
+
+<section id="viaggi" class="card hidden"><h2>Nuovo viaggio</h2>
+<input type="date" id="vData"><input id="vCliente" placeholder="Cliente">
+<input id="vTratta" placeholder="Da - A, es. Brescia - Milano">
+<input type="number" id="vPrezzo" placeholder="Prezzo €">
+<select id="vPagato"><option value="No">Non pagato</option><option value="Si">Pagato</option></select>
+<button onclick="addViaggio()">Salva viaggio</button><div id="listViaggi"></div></section>
+
+<section id="spese" class="card hidden"><h2>Nuova spesa</h2>
+<input type="date" id="sData">
+<select id="sCat"><option>Carburante</option><option>Autostrada</option><option>Manutenzione</option><option>Gomme</option><option>Assicurazione</option><option>Altro</option></select>
+<input type="number" id="sImporto" placeholder="Importo €"><input id="sNote" placeholder="Note / ricevuta">
+<button onclick="addSpesa()">Salva spesa</button><div id="listSpese"></div></section>
+
+<section id="incassi" class="card hidden"><h2>Nuovo incasso</h2>
+<input type="date" id="iData"><input id="iCliente" placeholder="Cliente">
+<input type="number" id="iImporto" placeholder="Importo €">
+<button onclick="addIncasso()">Salva incasso</button><div id="listIncassi"></div></section>
+
+<section id="scadenze" class="card hidden"><h2>Scadenze modificabili</h2>
+<input id="scNome" placeholder="Nome scadenza"><input type="date" id="scData">
+<input type="number" id="scImporto" placeholder="Importo €">
+<select id="scRipete"><option value="0">Non si ripete</option><option value="1">Ogni mese</option><option value="3">Ogni 3 mesi</option><option value="12">Ogni anno</option><option value="24">Ogni 2 anni</option><option value="60">Ogni 5 anni</option></select>
+<button onclick="addScadenza()">Aggiungi scadenza</button><div id="listScadenze"></div></section>
+
+<script>
+let preset=["Assicurazione RCA","Bollo","Revisione","Taratura cronotachigrafo","Limitatore di velocita","Tagliando / manutenzione","Pneumatici invernali","Patente","CQC merci","Carta tachigrafica conducente","Quota Albo Autotrasportatori","Idoneita finanziaria","Assicurazione merci / vettoriale","DURC","IVA","F24","INPS / INAIL","Dichiarazione redditi","Rimborso accise gasolio"];
+let db=JSON.parse(localStorage.getItem("trasporti")||"null")||{viaggi:[],spese:[],incassi:[],scadenze:preset.map(n=>({nome:n,data:"",importo:"",ripete:12}))};
+function save(){localStorage.setItem("trasporti",JSON.stringify(db));render()}
+function show(id){document.querySelectorAll("section").forEach(s=>s.classList.add("hidden"));document.getElementById(id).classList.remove("hidden")}
+function euro(n){return Number(n||0).toFixed(2)+" €"}
+function giorni(d){return Math.ceil((new Date(d)-new Date(new Date().toDateString()))/86400000)}
+function addViaggio(){db.viaggi.unshift({data:vData.value,cliente:vCliente.value,tratta:vTratta.value,prezzo:vPrezzo.value,pagato:vPagato.value});save()}
+function addSpesa(){db.spese.unshift({data:sData.value,cat:sCat.value,importo:sImporto.value,note:sNote.value});save()}
+function addIncasso(){db.incassi.unshift({data:iData.value,cliente:iCliente.value,importo:iImporto.value});save()}
+function addScadenza(){db.scadenze.unshift({nome:scNome.value,data:scData.value,importo:scImporto.value,ripete:+scRipete.value});save()}
+function del(tipo,i){if(confirm("Cancello?")){db[tipo].splice(i,1);save()}}
+function modificaScadenza(i){let s=db.scadenze[i];let nome=prompt("Nome",s.nome);if(nome===null)return;let data=prompt("Data AAAA-MM-GG",s.data);if(data===null)return;let imp=prompt("Importo €",s.importo);s.nome=nome;s.data=data;s.importo=imp;save()}
+function fatto(i){let s=db.scadenze[i];if(!s.data||!s.ripete){alert("Metti prima data e ripetizione");return}let d=new Date(s.data);d.setMonth(d.getMonth()+ +s.ripete);s.data=d.toISOString().slice(0,10);save()}
+async function notifiche(){let p=await Notification.requestPermission();alert(p==="granted"?"Notifiche attive":"Notifiche non consentite");controlla()}
+function controlla(){if(Notification.permission!=="granted")return;db.scadenze.forEach(s=>{if(!s.data)return;let g=giorni(s.data);if([30,7,1,0].includes(g)||g<0)new Notification("Scadenza: "+s.nome,{body:g<0?"Scaduta da "+Math.abs(g)+" giorni":"Scade tra "+g+" giorni"})})}
+function render(){
+let inc=db.incassi.reduce((a,x)=>a+ +x.importo,0),spe=db.spese.reduce((a,x)=>a+ +x.importo,0),da=db.viaggi.filter(x=>x.pagato==="No").reduce((a,x)=>a+ +x.prezzo,0);
+totals.innerHTML=`<p class="tot">Incassi: ${euro(inc)}</p><p class="tot">Spese: ${euro(spe)}</p><p class="tot">Resta: ${euro(inc-spe)}</p><p>Da incassare: <b>${euro(da)}</b></p>`;
+let vicine=db.scadenze.filter(s=>s.data&&giorni(s.data)<=30).sort((a,b)=>a.data.localeCompare(b.data));
+near.innerHTML=vicine.length?vicine.map(s=>`<div class="row ${giorni(s.data)<0?'bad':'warn'}">${s.nome}: ${s.data} (${giorni(s.data)} giorni)</div>`).join(""):"Nessuna scadenza entro 30 giorni. Metti le date in Scadenze.";
+listViaggi.innerHTML=db.viaggi.map((x,i)=>`<div class="row">${x.data} - ${x.cliente}<br>${x.tratta}<br>${euro(x.prezzo)} - Pagato: ${x.pagato}<button class="red" onclick="del('viaggi',${i})">Cancella</button></div>`).join("");
+listSpese.innerHTML=db.spese.map((x,i)=>`<div class="row">${x.data} - ${x.cat}: ${euro(x.importo)}<br>${x.note}<button class="red" onclick="del('spese',${i})">Cancella</button></div>`).join("");
+listIncassi.innerHTML=db.incassi.map((x,i)=>`<div class="row">${x.data} - ${x.cliente}: ${euro(x.importo)}<button class="red" onclick="del('incassi',${i})">Cancella</button></div>`).join("");
+listScadenze.innerHTML=db.scadenze.map((x,i)=>`<div class="row"><b>${x.nome}</b><br>${x.data||"Data da mettere"} ${x.data?"("+giorni(x.data)+" giorni)":""}<br>${x.importo?euro(x.importo):""}<button onclick="modificaScadenza(${i})">Modifica</button><button class="gray" onclick="fatto(${i})">Fatto, prossima scadenza</button><button class="red" onclick="del('scadenze',${i})">Cancella</button></div>`).join("");
+}
+render();controlla();
+</script>
+</body>
+</html>
