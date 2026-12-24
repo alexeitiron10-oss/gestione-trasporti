@@ -15,12 +15,11 @@ section{animation:entra .35s ease}
 .top{display:flex;justify-content:space-between;align-items:center;margin:6px 0 14px}
 h1{font-size:24px;margin:0;letter-spacing:1px;background:linear-gradient(90deg,#fff7d6,#f5d76e,#b45309);-webkit-background-clip:text;background-clip:text;color:transparent}
 .bell{width:50px;height:50px;border-radius:17px;border:1px solid rgba(245,215,110,.5);background:rgba(255,255,255,.07);font-size:22px;backdrop-filter:blur(12px)}
-.hero{display:flex;justify-content:space-between;align-items:center;gap:14px;border-radius:30px;padding:22px;position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(28,25,23,.96),rgba(68,64,60,.9) 55%,rgba(180,83,9,.95));border:1px solid rgba(245,215,110,.55);box-shadow:0 26px 55px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.25)}
+.hero{border-radius:30px;padding:22px;position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(28,25,23,.96),rgba(68,64,60,.9) 55%,rgba(180,83,9,.95));border:1px solid rgba(245,215,110,.55);box-shadow:0 26px 55px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.25)}
 .hero:after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;right:-80px;top:-110px;background:radial-gradient(circle,rgba(245,215,110,.5),transparent 70%)}
 .hero small{color:#fde68a;font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:11px}
-.balance{font-size:39px;font-weight:900;margin:8px 0;letter-spacing:-1px}
+.balance{font-size:42px;font-weight:900;margin:8px 0;letter-spacing:-1px}
 .hero p{margin:0;color:#fef3c7;font-size:14px}
-.profile{width:106px;height:106px;object-fit:cover;border-radius:50%;border:3px solid #f5d76e;box-shadow:0 0 0 6px rgba(245,215,110,.15),0 16px 34px rgba(0,0,0,.6);flex-shrink:0;background:#000;position:relative;z-index:1}
 .progress{height:12px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden;margin-top:16px}
 .progress div{height:100%;border-radius:999px;background:linear-gradient(90deg,#b45309,#f5d76e,#fff7d6);transition:width .6s ease}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
@@ -54,7 +53,7 @@ button:active{transform:scale(.98)}
 </head>
 <body>
 
-<div id="splash" style="position:fixed;inset:0;z-index:999;background:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.88)),url('banner.jpg') center/cover;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:34px 22px">
+<div id="splash" style="position:fixed;inset:0;z-index:999;background:#000 linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.75)),url('banner.jpg') center/cover no-repeat;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:34px 22px">
 <div style="font-size:13px;letter-spacing:4px;color:#f5d76e;font-weight:900">TIRON TRASPORT</div>
 <div style="font-size:42px;font-weight:900;line-height:1.05;margin:12px 0;text-shadow:0 6px 24px #000">BENVENUTO<br>PRONTO A<br><span style="color:#f5d76e">SPACCARE</span> OGGI?</div>
 <div style="color:#fef3c7;margin-bottom:24px">Obiettivo del mese: 13.000 € 🎯</div>
@@ -66,11 +65,10 @@ button:active{transform:scale(.98)}
 
 <section id="home">
 <div class="hero">
-<div style="flex:1"><small>Saldo del mese</small><div class="balance" id="balance">0 €</div><p id="heroText"></p>
+<small>Saldo del mese</small><div class="balance" id="balance">0 €</div><p id="heroText"></p>
 <div class="progress"><div id="progressBar" style="width:0%"></div></div>
 <p id="obiettivo" style="margin-top:8px"></p>
-<p id="messaggio" style="margin-top:8px;font-weight:800;color:#fff7d6"></p></div>
-<img class="profile" src="icon-512.png" alt="Tiron Trasport">
+<p id="messaggio" style="margin-top:8px;font-weight:800;color:#fff7d6"></p>
 </div>
 <div class="grid" id="totals"></div>
 <div class="quick">
@@ -81,10 +79,6 @@ button:active{transform:scale(.98)}
 </div>
 <div class="card"><h2>📊 Ultimi 6 mesi</h2><div class="muted">Oro = incassi · Rosso = spese</div><div class="chart" id="chart"></div></div>
 <div class="card"><h2>⚠️ Scadenze vicine</h2><div id="near"></div></div>
-<div class="card"><h2>💾 Backup dati</h2>
-<button onclick="backup()">Scarica backup</button>
-<label class="muted">Ripristina backup:</label>
-<input type="file" accept=".json" onchange="ripristina(this)"></div>
 </section>
 
 <section id="viaggi" class="card hidden"><h2>🧭 Nuovo viaggio</h2>
@@ -190,12 +184,6 @@ if(Notification.permission!=="granted")return;
 db.scadenze.forEach(function(s){if(!s.data)return;var g=giorni(s.data);
 if(g===30||g===7||g===1||g===0||g<0)
 new Notification("Scadenza: "+s.nome,{body:"Tra "+g+" giorni"});});}
-function backup(){var a=document.createElement("a");
-a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:"application/json"}));
-a.download="backup-tiron-trasport.json";a.click();}
-function ripristina(input){var f=input.files[0];if(!f)return;
-var r=new FileReader();r.onload=function(){db=JSON.parse(r.result);save();alert("Backup ripristinato");};
-r.readAsText(f);}
 function meseTotale(lista,anno,mese){var t=0;
 lista.forEach(function(x){if(!x.data)return;var d=new Date(x.data);
 if(d.getFullYear()===anno&&d.getMonth()===mese)t+=Number(x.importo||0);});
