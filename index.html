@@ -97,6 +97,7 @@ let n=new Date(),oggi=n.toISOString().slice(0,10),adesso=String(n.getHours()).pa
 ['vdata','sdate','idate'].forEach(i=>$(i).value=oggi);['vora','sora','iora'].forEach(i=>$(i).value=adesso);
 $('meseScelto').value=oggi.slice(0,7);
 $('meseTitolo').textContent="📅 "+NOMI[n.getMonth()]+" "+n.getFullYear();
+window.addEventListener('error',e=>{let s=$('status');s.textContent="🔴 Errore: "+e.message;s.style.color="#ff6b6b"});
 </script>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -107,9 +108,10 @@ const app=initializeApp({apiKey:"AIzaSyAn5VHlplN0ijg_gvGNrBvAzuseyr3UxMo",authDo
 const ref=doc(getFirestore(app),"app","dati");let items=[],trips=[],aperta=null;
 const meseOra=()=>new Date().toISOString().slice(0,7);
 const delMese=(d,m)=> (d||"").startsWith(m);
-onSnapshot(ref,s=>{let d=s.exists()?s.data():{};items=d.items||[];trips=d.trips||[];render();
+onSnapshot(ref,s=>{let d=s.exists()?s.data():{};items=d.items||[];trips=d.trips||[];
+$('status').textContent="🟢 Collegato: tutti vedono le stesse cose";render();
 if(aperta&&$('cronologia').style.display=='block')apri(aperta,false);
-$('status').textContent="🟢 Collegato: tutti vedono le stesse cose"},e=>$('status').textContent="🔴 Errore: "+e.message);
+},e=>$('status').textContent="🔴 Errore: "+e.message);
 async function save(){await setDoc(ref,{items,trips})}
 const fd=d=>{if(!d)return"";let p=d.split("-");return p[2]+"/"+p[1]+"/"+p[0]};
 const euro=v=>Number(v||0).toFixed(2)+" €";
@@ -139,7 +141,10 @@ h=`<div class="item">💶 Incassi: <b class="pos">${euro(totI)}</b><br>⛽ Spese
 chiudi();$('listaCron').innerHTML=h;$('cronologia').style.display='block';
 if(scroll)$('cronologia').scrollIntoView({behavior:'smooth'})};
 window.addViaggio=async()=>{if(!$('da').value.trim()||!$('a').value.trim())return alert("Metti da dove e a dove");
-trips.unshift({id:Date.now(),da:$('da').value.trim(),a:$('a').value.trim(),data:$('vdata').value,[STRIPPED]
+let viaggio={};viaggio.id=Date.now();viaggio.da=$('da').value.trim();viaggio.a=$('a').value.trim();
+viaggio.data=$('vdata').value;viaggio.ora=$('vora').value;
+viaggio.km=parseFloat($('km').value)||0;viaggio.carburante=parseFloat($('carburante').value)||0;
+trips.unshift(viaggio);
 $('da').value=$('a').value=$('km').value=$('carburante').value="";await save();boom();apri('viaggi')};
 window.addMov=async t=>{let p=t=="spesa"?"s":"i",a=parseFloat($(p+'amount').value);
 if(!$(p+'desc').value.trim()||!a)return alert("Compila descrizione e importo");
