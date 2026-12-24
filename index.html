@@ -7,6 +7,13 @@ body{margin:0;color:#fff;min-height:100vh;background:
 radial-gradient(circle at 15% 0%,rgba(255,190,0,.28),transparent 35%),
 radial-gradient(circle at 90% 20%,rgba(0,220,255,.16),transparent 32%),
 linear-gradient(160deg,#050505,#101008 55%,#000)}
+#splash{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;
+background:radial-gradient(circle at 50% 30%,rgba(255,190,0,.35),transparent 55%),linear-gradient(160deg,#050505,#141004 60%,#000)}
+#splash .truck{font-size:90px;filter:drop-shadow(0 0 25px rgba(255,190,0,.8));animation:bounce 1.6s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+#splash h1{font-size:42px;margin:18px 0 6px}
+#splash p{font-size:22px;color:#ffe27a;margin:6px 0 30px;letter-spacing:1px}
+#splash button{font-size:20px;padding:20px 34px}
 header{padding:34px 16px 26px;text-align:center;position:relative;overflow:hidden;
 background:linear-gradient(135deg,rgba(255,190,0,.16),rgba(0,0,0,.2));
 border-bottom:1px solid rgba(255,200,0,.65);box-shadow:0 0 35px rgba(255,190,0,.35)}
@@ -28,6 +35,13 @@ backdrop-filter:blur(14px);box-shadow:0 12px 35px rgba(0,0,0,.55),inset 0 1px 0 
 .grid .card{margin:0;min-height:128px;cursor:pointer;transition:.18s}
 .grid .card:active{transform:scale(.96);box-shadow:0 0 28px rgba(255,190,0,.55)}
 .big{font-size:34px;margin-top:14px;font-weight:900;color:#ffd60a;text-shadow:0 0 16px rgba(255,190,0,.55)}
+.saldoCard{margin:0 0 14px;padding:24px}
+.saldoLabel{color:#ffd60a;letter-spacing:3px;font-size:13px;font-weight:900}
+.saldoBig{font-size:52px;font-weight:900;margin:10px 0 6px;color:#fff;text-shadow:0 0 20px rgba(255,190,0,.45)}
+.saldoSub{color:#ddd;font-size:16px}
+.barra{height:14px;background:rgba(255,255,255,.14);border-radius:999px;overflow:hidden;margin:16px 0 10px}
+#barraFill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#ff9500,#ffd60a,#2eff8f);box-shadow:0 0 16px rgba(255,190,0,.8);transition:width .6s}
+#obiettivoTxt{font-size:16px;color:#ffe27a}
 .azioni{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
 .azioni .card{margin:0;padding:18px 4px;text-align:center;cursor:pointer;border-radius:24px;transition:.18s}
 .azioni .card:active{transform:scale(.94);box-shadow:0 0 28px rgba(255,190,0,.6)}
@@ -46,9 +60,24 @@ h3{color:#ffd60a;letter-spacing:1px}
 .confetti{position:fixed;top:-10px;width:10px;height:16px;background:gold;z-index:99;animation:fall 2.5s linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 </style></head><body>
-<header><h1>🚛 TIRON TRASPORT</h1><p id="meseTitolo"></p>
-<button onclick="boom()">🔥 ANDIAMO A SPACCARE</button></header>
+
+<div id="splash">
+<div class="truck">🚛</div>
+<h1>TIRON TRASPORT</h1>
+<p>Benvenuto!<br>Pronto per spaccare? 🔥</p>
+<button onclick="entra()">🔥 ANDIAMO A SPACCARE</button>
+</div>
+
+<header><h1>🚛 TIRON TRASPORT</h1><p id="meseTitolo"></p></header>
 <main><p id="status">Connessione...</p>
+
+<div class="card saldoCard">
+<div class="saldoLabel">SALDO DEL MESE</div>
+<div class="saldoBig" id="saldo">0.00 €</div>
+<div class="saldoSub" id="saldoSub"></div>
+<div class="barra"><div id="barraFill"></div></div>
+<div id="obiettivoTxt">🎯 Obiettivo incassi: 0.00 € / 13000.00 € (0%)</div>
+</div>
 
 <div class="grid">
 <div class="card" onclick="apri('incassi')"><div>💶 Incassi</div><div class="big" id="tin">0.00 €</div></div>
@@ -91,6 +120,7 @@ h3{color:#ffd60a;letter-spacing:1px}
 const $=id=>document.getElementById(id);
 const NOMI=["Gennaio","Febbraio","Marzo","Aprile","Maggio","Giugno","Luglio","Agosto","Settembre","Ottobre","Novembre","Dicembre"];
 function boom(){for(let i=0;i<90;i++){let d=document.createElement('div');d.className='confetti';d.style.left=Math.random()*100+'vw';d.style.animationDelay=Math.random()*.5+'s';d.style.background=['gold','#fff','#ffaa00'][i%3];document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}}
+function entra(){boom();$('splash').style.display='none'}
 function chiudi(){document.querySelectorAll('.panel').forEach(p=>p.style.display='none')}
 function mostra(id){let el=$(id),era=el.style.display=='block';chiudi();if(!era){el.style.display='block';el.scrollIntoView({behavior:'smooth'})}}
 let n=new Date(),oggi=n.toISOString().slice(0,10),adesso=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');
@@ -104,6 +134,7 @@ import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-ap
 import{getFirestore,doc,onSnapshot,setDoc}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const $=id=>document.getElementById(id);
 const NOMI=["Gennaio","Febbraio","Marzo","Aprile","Maggio","Giugno","Luglio","Agosto","Settembre","Ottobre","Novembre","Dicembre"];
+const OBIETTIVO=13000;
 const app=initializeApp({apiKey:"AIzaSyAn5VHlplN0ijg_gvGNrBvAzuseyr3UxMo",authDomain:"tiron-transport.firebaseapp.com",projectId:"tiron-transport",storageBucket:"tiron-transport.firebasestorage.app",messagingSenderId:"1090627022546",appId:"1:1090627022546:web:95e31e0761eba88eedc70b"});
 const ref=doc(getFirestore(app),"app","dati");let items=[],trips=[],aperta=null;
 const meseOra=()=>new Date().toISOString().slice(0,7);
@@ -153,8 +184,17 @@ $(p+'desc').value=$(p+'amount').value="";await save();boom();apri(t=="incasso"?'
 window.delViaggio=async id=>{if(confirm("Cancellare questo viaggio per tutti?")){trips=trips.filter(x=>x.id!=id);await save()}};
 window.del=async id=>{if(confirm("Cancellare per tutti?")){items=items.filter(x=>x.id!=id);await save()}};
 function render(){let m=meseOra(),v=trips.filter(t=>delMese(t.data,m));
-$('tin').textContent=euro(items.filter(x=>x.type=="incasso"&&delMese(x.date,m)).reduce((s,x)=>s+x.amount,0));
-$('tout').textContent=euro(items.filter(x=>x.type=="spesa"&&delMese(x.date,m)).reduce((s,x)=>s+x.amount,0)+v.reduce((s,t)=>s+Number(t.carburante||0),0));
+let inc=items.filter(x=>x.type=="incasso"&&delMese(x.date,m)).reduce((s,x)=>s+x.amount,0);
+let spe=items.filter(x=>x.type=="spesa"&&delMese(x.date,m)).reduce((s,x)=>s+x.amount,0)+v.reduce((s,t)=>s+Number(t.carburante||0),0);
+let perc=Math.min(100,Math.round(inc/OBIETTIVO*100));
+let daIncassare=Math.max(0,OBIETTIVO-inc);
+let now=new Date();
+$('saldo').textContent=euro(inc-spe);
+$('saldoSub').textContent=NOMI[now.getMonth()]+" "+now.getFullYear()+" · Da incassare: "+euro(daIncassare);
+$('barraFill').style.width=perc+"%";
+$('obiettivoTxt').textContent="🎯 Obiettivo incassi: "+euro(inc)+" / "+euro(OBIETTIVO)+" ("+perc+"%)";
+$('tin').textContent=euro(inc);
+$('tout').textContent=euro(spe);
 $('nViaggi').textContent=v.length;
 $('kmMese').textContent=v.reduce((s,t)=>s+Number(t.km||0),0)+" km"}
 </script></body></html>
