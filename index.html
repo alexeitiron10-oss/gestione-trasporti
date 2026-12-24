@@ -3,36 +3,72 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gestione Trasporti</title>
+<title>Gestione Trasporti Pro</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0f172a">
+<meta name="theme-color" content="#050816">
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}</script>
 <style>
-*{box-sizing:border-box}body{font-family:system-ui,Arial,sans-serif;background:linear-gradient(180deg,#0f172a,#111827);color:#fff;margin:0;padding:18px 16px 95px}
-.header{display:flex;justify-content:space-between;align-items:center;margin:8px 0 18px}
-.logo{font-size:26px;font-weight:800}.sub{color:#94a3b8;font-size:14px}
-.bell{width:48px;height:48px;border-radius:16px;border:0;background:#1e293b;font-size:22px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.stat{border-radius:20px;padding:16px;background:#1e293b}.stat small{color:#cbd5e1}.stat b{display:block;font-size:24px;margin-top:6px}
-.green{background:linear-gradient(135deg,#14532d,#22c55e)}.redcard{background:linear-gradient(135deg,#7f1d1d,#ef4444)}
-.blue{background:linear-gradient(135deg,#1e3a8a,#3b82f6)}.orange{background:linear-gradient(135deg,#7c2d12,#f97316)}
-.card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);padding:16px;border-radius:22px;margin:14px 0}
-h2{margin:4px 0 14px}input,select,button{width:100%;padding:14px;margin:6px 0;border-radius:14px;border:0;font-size:16px}
-input,select{background:#0b1220;color:#fff;border:1px solid #334155}
-button{background:#22c55e;color:#fff;font-weight:800}.red{background:#dc2626}.gray{background:#334155}
-.row{background:#0b1220;border:1px solid #1e293b;padding:13px;border-radius:16px;margin:10px 0;line-height:1.45}
-.hidden{display:none}.warn{color:#facc15}.bad{color:#f87171}
-.nav{position:fixed;left:12px;right:12px;bottom:12px;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;background:rgba(15,23,42,.95);border:1px solid #334155;padding:8px;border-radius:22px}
-.nav button{background:transparent;padding:9px 2px;font-size:12px;margin:0}.nav span{display:block;font-size:20px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:Inter,system-ui,Arial,sans-serif;margin:0;padding:20px 16px 100px;color:#fff;background:radial-gradient(600px 300px at 20% -5%,rgba(59,130,246,.45),transparent),radial-gradient(500px 300px at 100% 10%,rgba(34,197,94,.30),transparent),#050816;min-height:100vh}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.brand{display:flex;gap:12px;align-items:center}
+.icon{width:52px;height:52px;border-radius:17px;display:grid;place-items:center;font-size:27px;background:linear-gradient(135deg,#2563eb,#22c55e);box-shadow:0 12px 30px rgba(34,197,94,.35)}
+h1{font-size:22px;margin:0;letter-spacing:-.5px}.sub{color:#94a3b8;font-size:13px;margin-top:2px}
+.bell{width:48px;height:48px;border-radius:16px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);color:#fff;font-size:21px;backdrop-filter:blur(14px)}
+.hero{border-radius:28px;padding:22px;background:linear-gradient(135deg,rgba(37,99,235,.95),rgba(14,165,233,.75) 45%,rgba(34,197,94,.9));box-shadow:0 24px 50px rgba(37,99,235,.35);position:relative;overflow:hidden}
+.hero:after{content:"🚛";position:absolute;right:8px;bottom:-18px;font-size:96px;opacity:.16}
+.hero small{color:#dbeafe;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:11px}
+.balance{font-size:42px;font-weight:900;letter-spacing:-1.5px;margin:8px 0}
+.hero p{margin:0;color:#e0f2fe}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.card{background:rgba(255,255,255,.065);border:1px solid rgba(255,255,255,.10);border-radius:24px;padding:17px;margin:14px 0;backdrop-filter:blur(16px);box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.stat{margin:0}.stat small{color:#94a3b8;font-weight:700}.stat b{display:block;font-size:23px;margin-top:7px;letter-spacing:-.5px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+h2{font-size:18px;margin:2px 0 14px;letter-spacing:-.3px}
+input,select,button{width:100%;padding:15px;margin:6px 0;border-radius:16px;border:0;font-size:16px;font-family:inherit}
+input,select{background:rgba(2,6,23,.72);color:#fff;border:1px solid rgba(148,163,184,.25);outline:none}
+input:focus,select:focus{border-color:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.18)}
+button{background:linear-gradient(135deg,#16a34a,#22c55e);color:#fff;font-weight:800;box-shadow:0 12px 24px rgba(34,197,94,.25)}
+button:active{transform:scale(.98)}
+.red{background:rgba(220,38,38,.16);color:#fca5a5;box-shadow:none;border:1px solid rgba(248,113,113,.3)}
+.gray{background:rgba(148,163,184,.14);color:#e2e8f0;box-shadow:none;border:1px solid rgba(148,163,184,.25)}
+.row{background:rgba(2,6,23,.55);border:1px solid rgba(148,163,184,.16);padding:14px;border-radius:18px;margin:10px 0;line-height:1.5}
+.hidden{display:none}.warn{color:#fde68a}.bad{color:#fca5a5}.muted{color:#94a3b8;font-size:14px}
+.badge{display:inline-block;padding:4px 9px;border-radius:999px;font-size:12px;font-weight:800;background:rgba(34,197,94,.16);color:#86efac}
+.badge.no{background:rgba(249,115,22,.16);color:#fdba74}
+.chart{display:flex;align-items:flex-end;gap:10px;height:150px;padding-top:10px}
+.month{flex:1;text-align:center;color:#94a3b8;font-size:11px}
+.bars{display:flex;align-items:flex-end;justify-content:center;gap:4px;height:115px;margin-bottom:7px}
+.bar{width:13px;border-radius:8px 8px 3px 3px;min-height:4px}
+.bar.inc{background:linear-gradient(180deg,#4ade80,#16a34a)}
+.bar.spe{background:linear-gradient(180deg,#f87171,#dc2626)}
+.legend{display:flex;gap:16px;color:#cbd5e1;font-size:13px}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.quick button{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);box-shadow:none;padding:13px 4px;font-size:12px}
+.quick span{display:block;font-size:23px;margin-bottom:5px}
+.nav{position:fixed;left:12px;right:12px;bottom:12px;display:grid;grid-template-columns:repeat(5,1fr);gap:5px;background:rgba(5,8,22,.88);border:1px solid rgba(148,163,184,.22);padding:8px;border-radius:24px;backdrop-filter:blur(20px);box-shadow:0 20px 45px rgba(0,0,0,.45);z-index:10}
+.nav button{background:transparent;box-shadow:none;padding:9px 2px;font-size:11px;margin:0;color:#cbd5e1}
+.nav span{display:block;font-size:21px;margin-bottom:3px}
 </style>
 </head>
 <body>
-<div class="header"><div><div class="logo">🚛 Trasporti</div><div class="sub">Viaggi, spese e scadenze</div></div>
-<button class="bell" onclick="notifiche()">🔔</button></div>
+
+<div class="top">
+  <div class="brand"><div class="icon">🚛</div><div><h1>Trasporti Pro</h1><div class="sub">Il tuo cruscotto di lavoro</div></div></div>
+  <button class="bell" onclick="notifiche()">🔔</button>
+</div>
 
 <section id="home">
-<div class="grid" id="totals"></div>
-<div class="card"><h2>⚠️ Scadenze vicine</h2><div id="near"></div></div>
+  <div class="hero"><small>Saldo totale</small><div class="balance" id="balance">0 €</div><p id="heroText">Incassi meno spese</p></div>
+  <div class="grid" id="totals"></div>
+  <div class="quick">
+    <button onclick="show('viaggi')"><span>🧭</span>Viaggio</button>
+    <button onclick="show('spese')"><span>⛽</span>Spesa</button>
+    <button onclick="show('incassi')"><span>💶</span>Incasso</button>
+    <button onclick="show('scadenze')"><span>📅</span>Scadenza</button>
+  </div>
+  <div class="card"><h2>📊 Ultimi 6 mesi</h2><div class="legend"><span><i class="dot" style="background:#22c55e"></i>Incassi</span><span><i class="dot" style="background:#ef4444"></i>Spese</span></div><div class="chart" id="chart"></div></div>
+  <div class="card"><h2>⚠️ Scadenze vicine</h2><div id="near"></div></div>
 </section>
 
 <section id="viaggi" class="card hidden"><h2>🧭 Nuovo viaggio</h2>
@@ -68,30 +104,48 @@ button{background:#22c55e;color:#fff;font-weight:800}.red{background:#dc2626}.gr
 </nav>
 
 <script>
-let preset=["Assicurazione RCA","Bollo","Revisione","Taratura cronotachigrafo","Limitatore di velocita","Tagliando / manutenzione","Pneumatici invernali","Patente","CQC merci","Carta tachigrafica conducente","Quota Albo Autotrasportatori","Idoneita finanziaria","Assicurazione merci / vettoriale","DURC","IVA","F24","INPS / INAIL","Dichiarazione redditi","Rimborso accise gasolio"];
-let db=JSON.parse(localStorage.getItem("trasporti")||"null")||{viaggi:[],spese:[],incassi:[],scadenze:preset.map(n=>({nome:n,data:"",[STRIPPED]
-function save(){localStorage.setItem("trasporti",JSON.stringify(db));render()}
-function show(id){document.querySelectorAll("section").forEach(s=>s.classList.add("hidden"));document.getElementById(id).classList.remove("hidden");window.scrollTo(0,0)}
-function euro(n){return Number(n||0).toFixed(2)+" €"}
-function giorni(d){return Math.ceil((new Date(d)-new Date(new Date().toDateString()))/86400000)}
-function addViaggio(){db.viaggi.unshift({data:vData.value,[STRIPPED]
-function addSpesa(){db.spese.unshift({data:sData.value,[STRIPPED]
-function addIncasso(){db.incassi.unshift({data:iData.value,[STRIPPED]
-function addScadenza(){db.scadenze.unshift({nome:scNome.value,data:scData.value,[STRIPPED]
-function del(tipo,i){if(confirm("Cancello?")){db[tipo].splice(i,1);save()}}
-function modificaScadenza(i){let s=db.scadenze[i];let nome=prompt("Nome",s.nome);if(nome===null)return;let data=prompt("Data AAAA-MM-GG",s.data);if(data===null)return;let imp=prompt("Importo €",s.importo);s.nome=nome;s.data=data;s.importo=imp;save()}
-function fatto(i){let s=db.scadenze[i];if(!s.data||!s.ripete){alert("Metti prima data e ripetizione");return}let d=new Date(s.data);d.setMonth(d.getMonth()+ +s.ripete);s.data=d.toISOString().slice(0,10);save()}
-async function notifiche(){let p=await Notification.requestPermission();alert(p==="granted"?"Notifiche attive":"Notifiche non consentite");controlla()}
-function controlla(){if(Notification.permission!=="granted")return;db.scadenze.forEach(s=>{if(!s.data)return;let g=giorni(s.data);if([30,7,1,0].includes(g)||g<0)new Notification("Scadenza: "+s.nome,{body:g<0?"Scaduta da "+Math.abs(g)+" giorni":"Scade tra "+g+" giorni"})})}
+var preset=["Assicurazione RCA","Bollo","Revisione","Taratura cronotachigrafo","Limitatore di velocita","Tagliando / manutenzione","Pneumatici invernali","Patente","CQC merci","Carta tachigrafica conducente","Quota Albo Autotrasportatori","Idoneita finanziaria","Assicurazione merci / vettoriale","DURC","IVA","F24","INPS / INAIL","Dichiarazione redditi","Rimborso accise gasolio"];
+var db=JSON.parse(localStorage.getItem("trasporti")||"null");
+if(!db){db={viaggi:[],spese:[],incassi:[],scadenze:[]};preset.forEach(function(n){db.scadenze.push({nome:n,data:"",importo:"",ripete:0})});}
+function save(){localStorage.setItem("trasporti",JSON.stringify(db));render();}
+function show(id){document.querySelectorAll("section").forEach(function(s){s.classList.add("hidden")});document.getElementById(id).classList.remove("hidden");window.scrollTo(0,0);}
+function euro(n){return Number(n||0).toLocaleString("it-IT",{minimumFractionDigits:2,maximumFractionDigits:2})+" €";}
+function giorni(d){return Math.ceil((new Date(d)-new Date(new Date().toDateString()))/86400000);}
+function val(id){return document.getElementById(id).value;}
+function oggi(id){if(!val(id))document.getElementById(id).value=new Date().toISOString().slice(0,10);}
+function addViaggio(){oggi("vData");db.viaggi.unshift({data:val("vData"),cliente:val("vCliente"),tratta:val("vTratta"),prezzo:val("vPrezzo"),pagato:val("vPagato")});save();alert("Viaggio salvato");}
+function addSpesa(){oggi("sData");db.spese.unshift({data:val("sData"),cat:val("sCat"),importo:val("sImporto"),note:val("sNote")});save();alert("Spesa salvata");}
+function addIncasso(){oggi("iData");db.incassi.unshift({data:val("iData"),cliente:val("iCliente"),importo:val("iImporto")});save();alert("Incasso salvato");}
+function addScadenza(){db.scadenze.unshift({nome:val("scNome"),data:val("scData"),importo:val("scImporto"),ripete:val("scRipete")});save();alert("Scadenza salvata");}
+function del(tipo,i){if(confirm("Cancello?")){db[tipo].splice(i,1);save();}}
+function modificaScadenza(i){var s=db.scadenze[i];var nome=prompt("Nome",s.nome);if(nome===null)return;var data=prompt("Data AAAA-MM-GG",s.data);if(data===null)return;var imp=prompt("Importo €",s.importo);s.nome=nome;s.data=data;s.importo=imp;save();}
+function fatto(i){var s=db.scadenze[i];if(!s.data||!Number(s.ripete)){alert("Metti prima data e ripetizione");return;}var d=new Date(s.data);d.setMonth(d.getMonth()+Number(s.ripete));s.data=d.toISOString().slice(0,10);save();}
+function notifiche(){if(!("Notification" in window)){alert("Notifiche non supportate qui");return;}Notification.requestPermission().then(function(p){alert(p==="granted"?"Notifiche attive":"Notifiche non consentite");controlla();});}
+function controlla(){if(!("Notification" in window)||Notification.permission!=="granted")return;db.scadenze.forEach(function(s){if(!s.data)return;var g=giorni(s.data);if(g===30||g===7||g===1||g===0||g<0)new Notification("Scadenza: "+s.nome,{body:g<0?"Scaduta da "+Math.abs(g)+" giorni":"Scade tra "+g+" giorni"});});}
+function somma(lista,campo){var t=0;lista.forEach(function(x){t+=Number(x[campo]||0)});return t;}
+function meseTotale(lista,anno,mese){var t=0;lista.forEach(function(x){if(!x.data)return;var d=new Date(x.data);if(d.getFullYear()===anno&&d.getMonth()===mese)t+=Number(x.importo||0);});return t;}
+function renderChart(){
+  var nomi=["Gen","Feb","Mar","Apr","Mag","Giu","Lug","Ago","Set","Ott","Nov","Dic"],dati=[],max=1,ora=new Date();
+  for(var k=5;k>=0;k--){var d=new Date(ora.getFullYear(),ora.getMonth()-k,1);var inc=meseTotale(db.incassi,d.getFullYear(),d.getMonth());var spe=meseTotale(db.spese,d.getFullYear(),d.getMonth());max=Math.max(max,inc,spe);dati.push({nome:nomi[d.getMonth()],inc:inc,spe:spe});}
+  document.getElementById("chart").innerHTML=dati.map(function(m){return '<div class="month"><div class="bars"><div class="bar inc" style="height:'+Math.max(4,m.inc/max*110)+'px"></div><div class="bar spe" style="height:'+Math.max(4,m.spe/max*110)+'px"></div></div>'+m.nome+'</div>';}).join("");
+}
 function render(){
-let inc=db.incassi.reduce((a,x)=>a+ +x.importo,0),spe=db.spese.reduce((a,x)=>a+ +x.importo,0),da=db.viaggi.filter(x=>x.pagato==="No").reduce((a,x)=>a+ +x.prezzo,0);
-totals.innerHTML=`<div class="stat green"><small>💶 Incassi</small><b>${euro(inc)}</b></div><div class="stat redcard"><small>⛽ Spese</small><b>${euro(spe)}</b></div><div class="stat blue"><small>✅ Ti resta</small><b>${euro(inc-spe)}</b></div><div class="stat orange"><small>⏳ Da incassare</small><b>${euro(da)}</b></div>`;
-let vicine=db.scadenze.filter(s=>s.data&&giorni(s.data)<=30).sort((a,b)=>a.data.localeCompare(b.data));
-near.innerHTML=vicine.length?vicine.map(s=>`<div class="row ${giorni(s.data)<0?'bad':'warn'}"><b>${s.nome}</b><br>${s.data} · ${giorni(s.data)} giorni</div>`).join(""):"Nessuna scadenza entro 30 giorni. Metti le date in Scadenze.";
-listViaggi.innerHTML=db.viaggi.map((x,i)=>`<div class="row"><b>${x.cliente}</b><br>${x.data} · ${x.tratta}<br>${euro(x.prezzo)} · Pagato: ${x.pagato}<button class="red" onclick="del('viaggi',${i})">Cancella</button></div>`).join("");
-listSpese.innerHTML=db.spese.map((x,i)=>`<div class="row"><b>${x.cat}</b> · ${euro(x.importo)}<br>${x.data} ${x.note}<button class="red" onclick="del('spese',${i})">Cancella</button></div>`).join("");
-listIncassi.innerHTML=db.incassi.map((x,i)=>`<div class="row"><b>${x.cliente}</b> · ${euro(x.importo)}<br>${x.data}<button class="red" onclick="del('incassi',${i})">Cancella</button></div>`).join("");
-listScadenze.innerHTML=db.scadenze.map((x,i)=>`<div class="row"><b>${x.nome}</b><br>${x.data||"Data da mettere"} ${x.data?"· "+giorni(x.data)+" giorni":""}<br>${x.importo?euro(x.importo):""}<button onclick="modificaScadenza(${i})">Modifica</button><button class="gray" onclick="fatto(${i})">Fatto, prossima scadenza</button><button class="red" onclick="del('scadenze',${i})">Cancella</button></div>`).join("");
+  var inc=somma(db.incassi,"importo"),spe=somma(db.spese,"importo"),da=0;
+  db.viaggi.forEach(function(x){if(x.pagato==="No")da+=Number(x.prezzo||0);});
+  document.getElementById("balance").textContent=euro(inc-spe);
+  document.getElementById("heroText").textContent="Da incassare ancora: "+euro(da);
+  document.getElementById("totals").innerHTML=
+  '<div class="card stat"><small><i class="dot" style="background:#22c55e"></i>Incassi</small><b>'+euro(inc)+'</b></div>'+
+  '<div class="card stat"><small><i class="dot" style="background:#ef4444"></i>Spese</small><b>'+euro(spe)+'</b></div>'+
+  '<div class="card stat"><small><i class="dot" style="background:#3b82f6"></i>Viaggi</small><b>'+db.viaggi.length+'</b></div>'+
+  '<div class="card stat"><small><i class="dot" style="background:#f97316"></i>Da incassare</small><b>'+euro(da)+'</b></div>';
+  renderChart();
+  var vicine=db.scadenze.filter(function(s){return s.data&&giorni(s.data)<=30;}).sort(function(a,b){return a.data.localeCompare(b.data);});
+  document.getElementById("near").innerHTML=vicine.length?vicine.map(function(s){return '<div class="row '+(giorni(s.data)<0?"bad":"warn")+'"><b>'+s.nome+'</b><br><span class="muted">'+s.data+' · '+giorni(s.data)+' giorni</span></div>';}).join(""):'<span class="muted">Nessuna scadenza entro 30 giorni. Metti le date in Scadenze.</span>';
+  document.getElementById("listViaggi").innerHTML=db.viaggi.map(function(x,i){return '<div class="row"><b>'+x.cliente+'</b> <span class="badge '+(x.pagato==="Si"?"":"no")+'">'+(x.pagato==="Si"?"Pagato":"Da pagare")+'</span><br><span class="muted">'+x.data+' · '+x.tratta+'</span><br><b>'+euro(x.prezzo)+'</b><button class="red" onclick="del(\'viaggi\','+i+')">Cancella</button></div>';}).join("");
+  document.getElementById("listSpese").innerHTML=db.spese.map(function(x,i){return '<div class="row"><b>'+x.cat+'</b> · '+euro(x.importo)+'<br><span class="muted">'+x.data+' '+x.note+'</span><button class="red" onclick="del(\'spese\','+i+')">Cancella</button></div>';}).join("");
+  document.getElementById("listIncassi").innerHTML=db.incassi.map(function(x,i){return '<div class="row"><b>'+x.cliente+'</b> · '+euro(x.importo)+'<br><span class="muted">'+x.data+'</span><button class="red" onclick="del(\'incassi\','+i+')">Cancella</button></div>';}).join("");
+  document.getElementById("listScadenze").innerHTML=db.scadenze.map(function(x,i){return '<div class="row"><b>'+x.nome+'</b><br><span class="muted">'+(x.data||"Data da mettere")+(x.data?" · "+giorni(x.data)+" giorni":"")+'</span><br>'+(x.importo?euro(x.importo):"")+'<button onclick="modificaScadenza('+i+')">Modifica</button><button class="gray" onclick="fatto('+i+')">Fatto, prossima scadenza</button><button class="red" onclick="del(\'scadenze\','+i+')">Cancella</button></div>';}).join("");
 }
 render();controlla();
 </script>
