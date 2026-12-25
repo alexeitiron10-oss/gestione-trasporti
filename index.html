@@ -1,57 +1,116 @@
 <!DOCTYPE html><html lang="it"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TIRON TRASPORT</title>
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
-<link rel="apple-touch-icon" href="icon-192.png">
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#000000">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="TIRON TRASPORT">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#000">
 <style>
-*{box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif;-webkit-tap-highlight-color:transparent}
-body{margin:0;color:#fff;min-height:100vh;overflow-x:hidden;background:#02030a}
-body::before{content:"";position:fixed;inset:-50%;z-index:-2;background:radial-gradient(circle at 20% 20%,rgba(255,190,0,.38),transparent 32%),radial-gradient(circle at 85% 15%,rgba(0,229,255,.28),transparent 34%),radial-gradient(circle at 50% 95%,rgba(160,0,255,.20),transparent 38%),linear-gradient(165deg,#02030a,#0d0a02 55%,#000);animation:muovi 14s ease-in-out infinite alternate}
-body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(0,229,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.055) 1px,transparent 1px);background-size:42px 42px}
-@keyframes muovi{from{transform:translate(-2%,-1%)}to{transform:translate(2%,2%)}}
-#splash{position:fixed;inset:0;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(circle at 50% 30%,rgba(255,190,0,.35),transparent 55%),linear-gradient(160deg,#050505,#141004 60%,#000);cursor:pointer;animation:autoVia .7s ease 3.5s forwards}
-@keyframes autoVia{to{opacity:0;visibility:hidden;pointer-events:none;transform:scale(1.2)}}
-#splash .truck{font-size:90px;animation:bounce 1.2s ease-in-out infinite}
-@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
-#splash h1{font-size:40px;margin:16px 0 6px;animation:none}
-#splash p{font-size:21px;color:#ffe27a;margin:6px 0 28px}
-#btnEntra{font-size:20px;padding:20px 30px;animation:pulsa 1.4s ease-in-out infinite;pointer-events:none}
-@keyframes pulsa{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
-button{background:linear-gradient(90deg,#ff9500,#ffd60a);border:0;padding:15px 22px;border-radius:999px;font-weight:900;font-size:16px;color:#111;box-shadow:0 6px 22px rgba(255,190,0,.45);cursor:pointer}
-header{padding:24px 10px 8px;text-align:center;overflow:hidden}
-header h1{margin:0;font-size:clamp(30px,9vw,44px);line-height:1.15;letter-spacing:3px;font-weight:900;animation:titolo 1.8s ease-in-out infinite}
-@keyframes titolo{0%,100%{transform:translateX(-14px) translateY(0) scale(1)}50%{transform:translateX(14px) translateY(-8px) scale(1.04)}}
-h1 .testo{background:linear-gradient(90deg,#fff3b0,#ffc400,#7df9ff,#fff,#ff9500,#fff3b0);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brilla 2s linear infinite}
-@keyframes brilla{to{background-position:220% 0}}
-.truckTitle{display:inline-block;animation:guida 1.2s ease-in-out infinite}
-@keyframes guida{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-12px) rotate(6deg)}}
-#meseTitolo{margin:10px 0 0;color:#9beaff;letter-spacing:3px;text-transform:uppercase;font-size:12px;animation:titolo 1.8s ease-in-out infinite}
+*{box-sizing:border-box;font-family:Arial}
+body{margin:0;color:#fff;background:radial-gradient(circle at 15% 0,rgba(255,190,0,.35),transparent 40%),radial-gradient(circle at 95% 15%,rgba(0,229,255,.25),transparent 35%),linear-gradient(160deg,#050505,#121005,#000);min-height:100vh}
+header{text-align:center;padding:24px 10px 6px;overflow:hidden}
+h1{margin:0;font-size:38px;letter-spacing:3px;animation:t 1.8s ease-in-out infinite}
+@keyframes t{0%,100%{transform:translateX(-12px)}50%{transform:translateX(12px) translateY(-6px)}}
+h1 span{background:linear-gradient(90deg,#fff3b0,#ffc400,#7df9ff,#fff,#ff9500);background-size:220%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:b 2s linear infinite}
+@keyframes b{to{background-position:220%}}
+#mese{color:#9beaff;letter-spacing:3px;text-transform:uppercase;font-size:12px}
 main{max-width:720px;margin:auto;padding:10px 14px 34px}
-#status{width:fit-content;margin:4px auto 12px;padding:6px 14px;border-radius:999px;background:rgba(0,229,255,.10);border:1px solid rgba(0,229,255,.55);color:#7df9ff;font-size:13px;font-weight:700}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.card{background:linear-gradient(150deg,rgba(255,255,255,.11),rgba(255,255,255,.02));border:1px solid rgba(0,229,255,.35);border-radius:24px;padding:16px;margin:10px 0;box-shadow:0 10px 28px rgba(0,0,0,.55);backdrop-filter:blur(12px)}
-.grid .card{margin:0;min-height:104px;cursor:pointer;position:relative;overflow:hidden}
-.grid .card::before{content:"";position:absolute;top:0;left:14px;right:14px;height:2px;background:linear-gradient(90deg,transparent,#00e5ff,#ffd60a,transparent)}
-.label{color:#eafcff;font-size:16px}
-.big{font-size:29px;margin-top:10px;font-weight:900;color:#fff;text-shadow:0 0 8px rgba(255,214,10,.85),0 0 22px rgba(0,229,255,.55)}
-.saldoCard{margin:0 0 11px;padding:20px;background:linear-gradient(140deg,rgba(255,190,0,.22),rgba(255,255,255,.04) 55%,rgba(0,220,255,.08));border-color:rgba(255,210,0,.65)}
-.saldoLabel{color:#ffd60a;letter-spacing:3px;font-size:12px;font-weight:900}
-.saldoBig{font-size:48px;line-height:1.05;font-weight:900;margin:8px 0 5px}
-#saldoSub{color:#e8e8e8;font-size:15px}
-.barra{height:12px;background:rgba(255,255,255,.15);border-radius:999px;overflow:hidden;margin:14px 0 9px}
-#barraFill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#ff9500,#ffd60a,#2eff8f);transition:width .6s}
-#obiettivoTxt{color:#ffe27a;font-size:15px}
+#status{width:fit-content;margin:4px auto 12px;padding:6px 14px;border:1px solid #00e5ff;border-radius:99px;color:#7df9ff;font-size:13px}
+.card{background:rgba(255,255,255,.07);border:1px solid rgba(0,229,255,.4);border-radius:24px;padding:17px;margin:10px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.grid .card{margin:0;min-height:102px}
+.big{font-size:29px;font-weight:900;margin-top:10px;color:#ffd60a}
+.saldo{border-color:#ffd60a;background:linear-gradient(140deg,rgba(255,190,0,.22),rgba(0,220,255,.08))}
+#saldo{font-size:48px;font-weight:900;margin:8px 0}
+.barra{height:12px;background:#ffffff26;border-radius:99px;overflow:hidden;margin:14px 0 9px}
+#fill{height:100%;width:0;background:linear-gradient(90deg,#ff9500,#ffd60a,#2eff8f)}
 .azioni{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:11px}
-.azioni .card{margin:0;padding:14px 2px 12px;text-align:center;cursor:pointer;border-radius:22px}
-.azioni .ico{font-size:36px}
-.azioni b{display:block;margin-top:6px;font-size:13px}
-input{width:100%;padding:14px;margin:6px 0;border-radius:14px;border:1px solid rgba(0,229,255,.45);background:rgba(0,10,20,.70);color:#fff;font-size:16px}
+.azioni .card{margin:0;text-align:center;padding:14px 2px}.ico{font-size:36px}.azioni b{display:block;font-size:13px;margin-top:6px}
+button{width:100%;background:linear-gradient(90deg,#ff9500,#ffd60a);border:0;padding:15px;border-radius:99px;font-weight:900;font-size:16px}
+input{width:100%;padding:14px;margin:6px 0;border-radius:14px;border:1px solid #00e5ff88;background:#000a;color:#fff;font-size:16px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.item{padding:13px 0;border-bottom:1px solid rgba(0,229,255,.18);line-height:1.55}
-.del{background:#ff3b30;color:#fff;padding:6px 11px;
+.item{padding:13px 0;border-bottom:1px solid #ffffff2a;line-height:1.55}
+.del{width:auto;float:right;background:#ff3b30;color:#fff;padding:6px 11px}
+.pos{color:#2eff8f}.neg{color:#ff6b6b}.panel{display:none}h3{color:#7df9ff}
+</style></head><body>
+<header><h1>🚛 <span>TIRON<br>TRASPORT</span></h1><p id="mese"></p></header>
+<main><p id="status">Connessione...</p>
+<div class="card saldo"><b style="color:#ffd60a;letter-spacing:3px">SALDO DEL MESE</b>
+<div id="saldo">0.00 €</div><div id="sub"></div>
+<div class="barra"><div id="fill"></div></div><div id="obiettivo" style="color:#ffe27a"></div></div>
+<div class="grid">
+<div class="card" onclick="apri('incassi')">💶 Incassi<div class="big" id="tin"></div></div>
+<div class="card" onclick="apri('spese')">⛽ Spese<div class="big" id="tout"></div></div>
+<div class="card" onclick="apri('viaggi')">🧭 Viaggi<div class="big" id="nv"></div></div>
+<div class="card" onclick="apri('km')">🛣️ Km del mese<div class="big" id="kmM"></div></div>
+</div>
+<div class="azioni">
+<div class="card" onclick="mostra('fv')"><span class="ico">🧭</span><b>Viaggio</b></div>
+<div class="card" onclick="mostra('fs')"><span class="ico">⛽</span><b>Spesa</b></div>
+<div class="card" onclick="mostra('fi')"><span class="ico">💶</span><b>Incasso</b></div>
+<div class="card" onclick="apri('mese')"><span class="ico">📁</span><b>Cronologia</b></div>
+</div>
+<div class="card panel" id="cron"><h3 id="tit"></h3>
+<input type="month" id="ms" style="display:none" onchange="apri('mese')">
+<div id="lista"></div><button onclick="chiudi()">CHIUDI</button></div>
+<div class="card panel" id="fv"><h3>🧭 Viaggio</h3>
+<div class="row"><input id="da" placeholder="Da dove?"><input id="a" placeholder="A dove?"></div>
+<div class="row"><input id="vd" type="date"><input id="vo" type="time"></div>
+<div class="row"><input id="km" type="number" placeholder="Chilometri"><input id="carb" type="number" placeholder="Carburante €"></div>
+<button onclick="addV()">SALVA VIAGGIO</button></div>
+<div class="card panel" id="fs"><h3>⛽ Spesa</h3>
+<input id="sd" placeholder="Descrizione">
+<div class="row"><input id="sa" type="number" placeholder="Importo €"><input id="sda" type="date"></div>
+<input id="sl" type="number" placeholder="⛽ Litri (non obbligatorio)"><input id="so" type="time">
+<button onclick="addM('spesa')">SALVA SPESA</button></div>
+<div class="card panel" id="fi"><h3>💶 Incasso</h3>
+<input id="id2" placeholder="Descrizione">
+<div class="row"><input id="ia" type="number" placeholder="Importo €"><input id="ida" type="date"></div>
+<input id="io" type="time"><button onclick="addM('incasso')">SALVA INCASSO</button></div>
+</main>
+<script>
+const $=i=>document.getElementById(i),NOMI=["Gennaio","Febbraio","Marzo","Aprile","Maggio","Giugno","Luglio","Agosto","Settembre","Ottobre","Novembre","Dicembre"];
+let n=new Date(),oggi=n.toISOString().slice(0,10),ora=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');
+['vd','sda','ida'].forEach(i=>$(i).value=oggi);['vo','so','io'].forEach(i=>$(i).value=ora);
+$('ms').value=oggi.slice(0,7);$('mese').textContent='📅 '+NOMI[n.getMonth()]+' '+n.getFullYear();
+function chiudi(){document.querySelectorAll('.panel').forEach(p=>p.style.display='none')}
+function mostra(id){let e=$(id),v=e.style.display=='block';chiudi();if(!v){e.style.display='block';e.scrollIntoView({behavior:'smooth'})}}
+</script><script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{getFirestore,doc,onSnapshot,setDoc}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const $=i=>document.getElementById(i),NOMI=["Gennaio","Febbraio","Marzo","Aprile","Maggio","Giugno","Luglio","Agosto","Settembre","Ottobre","Novembre","Dicembre"];
+const app=initializeApp({apiKey:"AIzaSyAn5VHlplN0ijg_gvGNrBvAzuseyr3UxMo",authDomain:"tiron-transport.firebaseapp.com",projectId:"tiron-transport",storageBucket:"tiron-transport.firebasestorage.app",messagingSenderId:"1090627022546",appId:"1:1090627022546:web:95e31e0761eba88eedc70b"});
+const ref=doc(getFirestore(app),"app","dati");let items=[],trips=[],aperta='';
+const mo=()=>new Date().toISOString().slice(0,7),dm=(d,m)=>(d||'').startsWith(m),eu=v=>Number(v||0).toFixed(2)+' €';
+const fd=d=>d?d.slice(8,10)+'/'+d.slice(5,7)+'/'+d.slice(0,4):'';
+onSnapshot(ref,s=>{let d=s.data()||{};items=d.items||[];trips=d.trips||[];$('status').textContent='🟢 Collegato';render();if(aperta&&$('cron').style.display=='block')apri(aperta)},e=>$('status').textContent='🔴 '+e.message);
+const save=()=>setDoc(ref,{items,trips});
+const hv=t=>`<div class="item"><button class="del" onclick="delV(${t.id})">✕</button><b>🧭 ${t.da} → ${t.a}</b><br>📅 ${fd(t.data)} 🕐 ${t.ora||''}<br>🛣️ ${t.km} km ⛽ ${eu(t.carburante)}</div>`;
+const hm=x=>`<div class="item"><button class="del" onclick="del(${x.id})">✕</button><b>${x.type=='incasso'?'💶':'⛽'} ${x.desc}</b><br>📅 ${fd(x.date)} 🕐 ${x.ora||''}${x.litri?'<br>⛽ '+x.litri+' litri':''}<br><b class="${x.type=='incasso'?'pos':'neg'}">${x.type=='incasso'?'+':'-'}${eu(x.amount)}</b></div>`;
+const hc=l=>l.filter(t=>t.carburante>0).map(t=>`<div class="item"><b>⛽ Carburante ${t.da} → ${t.a}</b><br>📅 ${fd(t.data)} 🛣️ ${t.km} km<br><b class="neg">-${eu(t.carburante)}</b></div>`).join('');
+window.apri=tipo=>{aperta=tipo;let m=tipo=='mese'?($('ms').value||mo()):mo(),h='';
+$('ms').style.display=tipo=='mese'?'block':'none';
+let v=trips.filter(t=>dm(t.data,m)),inc=items.filter(x=>x.type=='incasso'&&dm(x.date,m)),spe=items.filter(x=>x.type=='spesa'&&dm(x.date,m));
+if(tipo=='incassi'){$('tit').textContent='💶 Incassi del mese';h=inc.map(hm).join('')||'Nessuno'}
+if(tipo=='spese'){$('tit').textContent='⛽ Spese del mese';h=spe.map(hm).join('')+hc(v)||'Nessuna'}
+if(tipo=='viaggi'||tipo=='km'){$('tit').textContent=tipo=='km'?'🛣️ Km del mese':'🧭 Viaggi del mese';h=v.map(hv).join('')||'Nessuno'}
+if(tipo=='mese'){let ti=inc.reduce((s,x)=>s+x.amount,0),ts=spe.reduce((s,x)=>s+x.amount,0)+v.reduce((s,t)=>s+ +t.carburante,0);
+$('tit').textContent='📁 '+NOMI[+m.slice(5,7)-1]+' '+m.slice(0,4);
+h=`<div class="item">💶 ${eu(ti)}<br>⛽ ${eu(ts)}<br>🏦 Saldo: <b>${eu(ti-ts)}</b><br>🧭 ${v.length} viaggi 🛣️ ${v.reduce((s,t)=>s+ +t.km,0)} km<br>⛽ ${spe.reduce((s,x)=>s+ +(x.litri||0),0)} litri</div><h4>🧭 Viaggi</h4>${v.map(hv).join('')||'Nessuno'}<h4>💶 Incassi</h4>${inc.map(hm).join('')||'Nessuno'}<h4>⛽ Spese</h4>${spe.map(hm).join('')+hc(v)||'Nessuna'}`}
+chiudi();$('lista').innerHTML=h;$('cron').style.display='block';$('cron').scrollIntoView({behavior:'smooth'})};
+window.addV=async()=>{if(!$('da').value||!$('a').value)return alert('Metti da dove e a dove');
+let v={};v.id=Date.now();v.da=$('da').value;v.a=$('a').value;v.data=$('vd').value;v.ora=$('vo').value;v.km=+$('km').value||0;v.carburante=+$('carb').value||0;
+trips.unshift(v);await save();apri('viaggi')};
+window.addM=async t=>{let p=t=='spesa'?'s':'i',d=$(p=='s'?'sd':'id2').value,a=+$(p+'a').value;
+if(!d||!a)return alert('Compila descrizione e importo');
+let x={};x.id=Date.now();x.type=t;x.desc=d;x.amount=a;x.date=$(p+'da').value;x.ora=$(p+'o').value;
+if(t=='spesa')x.litri=+$('sl').value||0;items.unshift(x);await save();apri(t=='incasso'?'incassi':'spese')};
+window.del=async id=>{if(confirm('Cancellare per tutti?')){items=items.filter(x=>x.id!=id);await save()}};
+window.delV=async id=>{if(confirm('Cancellare per tutti?')){trips=trips.filter(x=>x.id!=id);await save()}};
+function render(){let m=mo(),v=trips.filter(t=>dm(t.data,m));
+let inc=items.filter(x=>x.type=='incasso'&&dm(x.date,m)).reduce((s,x)=>s+x.amount,0);
+let spe=items.filter(x=>x.type=='spesa'&&dm(x.date,m)).reduce((s,x)=>s+x.amount,0)+v.reduce((s,t)=>s+ +t.carburante,0);
+let p=Math.min(100,Math.round(inc/13000*100)),now=new Date();
+$('saldo').textContent=eu(inc-spe);
+$('sub').textContent=NOMI[now.getMonth()]+' '+now.getFullYear()+' · Da incassare: '+eu(Math.max(0,13000-inc));
+$('fill').style.width=p+'%';$('obiettivo').textContent='🎯 Obiettivo incassi: '+eu(inc)+' / 13000.00 € ('+p+'%)';
+$('tin').textContent=eu(inc);$('tout').textContent=eu(spe);$('nv').textContent=v.length;
+$('kmM').textContent=v.reduce((s,t)=>s+ +t.km,0)+' km'}
+</script></body></html>
