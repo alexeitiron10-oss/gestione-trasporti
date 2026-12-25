@@ -13,51 +13,48 @@
 *{box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif;-webkit-tap-highlight-color:transparent}
 body{margin:0;color:#fff;min-height:100vh;overflow-x:hidden;background:#02030a}
 body::before{content:"";position:fixed;inset:-50%;z-index:-2;background:radial-gradient(circle at 20% 20%,rgba(255,190,0,.38),transparent 32%),radial-gradient(circle at 85% 15%,rgba(0,229,255,.28),transparent 34%),radial-gradient(circle at 50% 95%,rgba(160,0,255,.20),transparent 38%),linear-gradient(165deg,#02030a,#0d0a02 55%,#000);animation:muovi 14s ease-in-out infinite alternate}
-body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(0,229,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.055) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
-@keyframes muovi{from{transform:translate(-2%,-1%) rotate(0deg)}to{transform:translate(2%,2%) rotate(3deg)}}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(0,229,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.055) 1px,transparent 1px);background-size:42px 42px}
+@keyframes muovi{from{transform:translate(-2%,-1%)}to{transform:translate(2%,2%)}}
 #splash{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(circle at 50% 30%,rgba(255,190,0,.35),transparent 55%),linear-gradient(160deg,#050505,#141004 60%,#000)}
-#splash .truck{font-size:90px;filter:drop-shadow(0 0 25px rgba(255,190,0,.8));animation:bounce 1.6s ease-in-out infinite}
-@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
-#splash h1{font-size:40px;margin:16px 0 6px}
+#splash .truck{font-size:90px;animation:bounce 1.2s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+#splash h1{font-size:40px;margin:16px 0 6px;animation:none}
 #splash p{font-size:21px;color:#ffe27a;margin:6px 0 28px}
 button{background:linear-gradient(90deg,#ff9500,#ffd60a);border:0;padding:15px 22px;border-radius:999px;font-weight:900;font-size:16px;color:#111;box-shadow:0 6px 22px rgba(255,190,0,.45)}
-button:active{transform:scale(.96)}
-header{padding:22px 10px 8px;text-align:center;overflow:hidden}
-h1{margin:0;font-size:clamp(28px,8.5vw,42px);line-height:1.15;letter-spacing:3px;font-weight:900;animation:galleggia 2.6s ease-in-out infinite}
-h1 .testo{background:linear-gradient(90deg,#fff3b0,#ffc400,#7df9ff,#fff,#ff9500,#fff3b0);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brilla 3s linear infinite;filter:drop-shadow(0 0 14px rgba(255,190,0,.45))}
-.truckTitle{display:inline-block;animation:guida 2.6s ease-in-out infinite;filter:drop-shadow(0 0 16px rgba(255,190,0,.85))}
-@keyframes guida{0%,100%{transform:translateX(-7px) translateY(0) rotate(-2deg)}50%{transform:translateX(9px) translateY(-5px) rotate(2deg)}}
-@keyframes galleggia{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+header{padding:24px 10px 8px;text-align:center;overflow:hidden}
+header h1{margin:0;font-size:clamp(30px,9vw,44px);line-height:1.15;letter-spacing:3px;font-weight:900;animation:titolo 1.8s ease-in-out infinite}
+@keyframes titolo{0%,100%{transform:translateX(-14px) translateY(0) scale(1)}50%{transform:translateX(14px) translateY(-8px) scale(1.04)}}
+h1 .testo{background:linear-gradient(90deg,#fff3b0,#ffc400,#7df9ff,#fff,#ff9500,#fff3b0);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brilla 2s linear infinite}
 @keyframes brilla{to{background-position:220% 0}}
-#meseTitolo{margin:8px 0 0;color:#9beaff;letter-spacing:3px;text-transform:uppercase;font-size:12px;text-shadow:0 0 12px rgba(0,229,255,.8);animation:galleggia 2.6s ease-in-out infinite}
+.truckTitle{display:inline-block;animation:guida 1.2s ease-in-out infinite}
+@keyframes guida{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-12px) rotate(6deg)}}
+#meseTitolo{margin:10px 0 0;color:#9beaff;letter-spacing:3px;text-transform:uppercase;font-size:12px;animation:titolo 1.8s ease-in-out infinite}
 main{max-width:720px;margin:auto;padding:10px 14px 34px}
-#status{width:fit-content;margin:4px auto 12px;padding:6px 14px;border-radius:999px;background:rgba(0,229,255,.10);border:1px solid rgba(0,229,255,.55);color:#7df9ff;font-size:13px;font-weight:700;box-shadow:0 0 16px rgba(0,229,255,.35)}
+#status{width:fit-content;margin:4px auto 12px;padding:6px 14px;border-radius:999px;background:rgba(0,229,255,.10);border:1px solid rgba(0,229,255,.55);color:#7df9ff;font-size:13px;font-weight:700}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.card{background:linear-gradient(150deg,rgba(255,255,255,.11),rgba(255,255,255,.02));border:1px solid rgba(0,229,255,.35);border-radius:24px;padding:16px;margin:10px 0;box-shadow:0 10px 28px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.22),0 0 18px rgba(0,229,255,.10);backdrop-filter:blur(12px)}
+.card{background:linear-gradient(150deg,rgba(255,255,255,.11),rgba(255,255,255,.02));border:1px solid rgba(0,229,255,.35);border-radius:24px;padding:16px;margin:10px 0;box-shadow:0 10px 28px rgba(0,0,0,.55);backdrop-filter:blur(12px)}
 .grid .card{margin:0;min-height:104px;cursor:pointer;position:relative;overflow:hidden}
 .grid .card::before{content:"";position:absolute;top:0;left:14px;right:14px;height:2px;background:linear-gradient(90deg,transparent,#00e5ff,#ffd60a,transparent)}
-.grid .card:active,.azioni .card:active{transform:scale(.96)}
 .label{color:#eafcff;font-size:16px}
 .big{font-size:29px;margin-top:10px;font-weight:900;color:#fff;text-shadow:0 0 8px rgba(255,214,10,.85),0 0 22px rgba(0,229,255,.55)}
 .saldoCard{margin:0 0 11px;padding:20px;background:linear-gradient(140deg,rgba(255,190,0,.22),rgba(255,255,255,.04) 55%,rgba(0,220,255,.08));border-color:rgba(255,210,0,.65)}
 .saldoLabel{color:#ffd60a;letter-spacing:3px;font-size:12px;font-weight:900}
-.saldoBig{font-size:48px;line-height:1.05;font-weight:900;margin:8px 0 5px;text-shadow:0 0 20px rgba(255,190,0,.45)}
+.saldoBig{font-size:48px;line-height:1.05;font-weight:900;margin:8px 0 5px}
 #saldoSub{color:#e8e8e8;font-size:15px}
 .barra{height:12px;background:rgba(255,255,255,.15);border-radius:999px;overflow:hidden;margin:14px 0 9px}
 #barraFill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#ff9500,#ffd60a,#2eff8f);transition:width .6s}
-#obiettivoTxt{color:#ffe27a;font-size:15px;line-height:1.35}
+#obiettivoTxt{color:#ffe27a;font-size:15px}
 .azioni{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:11px}
 .azioni .card{margin:0;padding:14px 2px 12px;text-align:center;cursor:pointer;border-radius:22px}
-.azioni .ico{font-size:36px;filter:drop-shadow(0 0 9px rgba(255,190,0,.6))}
+.azioni .ico{font-size:36px}
 .azioni b{display:block;margin-top:6px;font-size:13px}
-input{width:100%;padding:14px;margin:6px 0;border-radius:14px;border:1px solid rgba(0,229,255,.45);background:rgba(0,10,20,.70);color:#fff;font-size:16px;outline:none}
-input:focus{border-color:#00e5ff;box-shadow:0 0 16px rgba(0,229,255,.55)}
+input{width:100%;padding:14px;margin:6px 0;border-radius:14px;border:1px solid rgba(0,229,255,.45);background:rgba(0,10,20,.70);color:#fff;font-size:16px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .item{padding:13px 0;border-bottom:1px solid rgba(0,229,255,.18);line-height:1.55}
 .del{background:#ff3b30;color:#fff;padding:6px 11px;float:right;box-shadow:none}
 .pos{color:#2eff8f}.neg{color:#ff6b6b}
 .panel{display:none}#meseScelto{display:none}
-h3{color:#7df9ff;margin-top:2px;text-shadow:0 0 12px rgba(0,229,255,.6)}
+h3{color:#7df9ff}
 .confetti{position:fixed;top:-10px;width:10px;height:16px;background:gold;z-index:99;animation:fall 2.5s linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 </style></head><body>
@@ -66,61 +63,4 @@ h3{color:#7df9ff;margin-top:2px;text-shadow:0 0 12px rgba(0,229,255,.6)}
 <main><p id="status">Connessione...</p>
 <div class="card saldoCard"><div class="saldoLabel">SALDO DEL MESE</div><div class="saldoBig" id="saldo">0.00 €</div><div id="saldoSub"></div><div class="barra"><div id="barraFill"></div></div><div id="obiettivoTxt">🎯 Obiettivo incassi: 0.00 € / 13000.00 € (0%)</div></div>
 <div class="grid">
-<div class="card" onclick="apri('incassi')"><div class="label">💶 Incassi</div><div class="big" id="tin">0.00 €</div></div>
-<div class="card" onclick="apri('spese')"><div class="label">⛽ Spese</div><div class="big" id="tout">0.00 €</div></div>
-<div class="card" onclick="apri('viaggi')"><div class="label">🧭 Viaggi</div><div class="big" id="nViaggi">0</div></div>
-<div class="card" onclick="apri('km')"><div class="label">🛣️ Km del mese</div><div class="big" id="kmMese">0 km</div></div>
-</div>
-<div class="azioni">
-<div class="card" onclick="mostra('formViaggio')"><span class="ico">🧭</span><b>Viaggio</b></div>
-<div class="card" onclick="mostra('formSpesa')"><span class="ico">⛽</span><b>Spesa</b></div>
-<div class="card" onclick="mostra('formIncasso')"><span class="ico">💶</span><b>Incasso</b></div>
-<div class="card" onclick="apri('mese')"><span class="ico">📁</span><b>Cronologia</b></div>
-</div>
-<div class="card panel" id="cronologia"><h3 id="titoloCron"></h3><input type="month" id="meseScelto" onchange="apri('mese',false)"><div id="listaCron"></div><button style="width:100%;margin-top:12px" onclick="chiudi()">CHIUDI</button></div>
-<div class="card panel" id="formViaggio"><h3>🧭 Compila viaggio</h3><div class="row"><input id="da" placeholder="Da dove?"><input id="a" placeholder="A dove?"></div><div class="row"><input id="vdata" type="date"><input id="vora" type="time"></div><div class="row"><input id="km" type="number" step="0.1" placeholder="Chilometri"><input id="carburante" type="number" step="0.01" placeholder="Costo carburante €"></div><button style="width:100%" onclick="addViaggio()">SALVA VIAGGIO</button></div>
-<div class="card panel" id="formSpesa"><h3>⛽ Compila spesa</h3><input id="sdesc" placeholder="Descrizione (gasolio, pedaggio...)"><div class="row"><input id="samount" type="number" step="0.01" placeholder="Importo €"><input id="sdate" type="date"></div><input id="slitri" type="number" step="0.01" placeholder="⛽ Litri gasolio/benzina (non obbligatorio)"><input id="sora" type="time"><button style="width:100%" onclick="addMov('spesa')">SALVA SPESA</button></div>
-<div class="card panel" id="formIncasso"><h3>💶 Compila incasso</h3><input id="idesc" placeholder="Descrizione (cliente, tratta...)"><div class="row"><input id="iamount" type="number" step="0.01" placeholder="Importo €"><input id="idate" type="date"></div><input id="iora" type="time"><button style="width:100%" onclick="addMov('incasso')">SALVA INCASSO</button></div>
-</main>
-<script>
-const $=id=>document.getElementById(id);
-const NOMI=["Gennaio","Febbraio","Marzo","Aprile","Maggio","Giugno","Luglio","Agosto","Settembre","Ottobre","Novembre","Dicembre"];
-function boom(){for(let i=0;i<90;i++){let d=document.createElement('div');d.className='confetti';d.style.left=Math.random()*100+'vw';d.style.animationDelay=Math.random()*.5+'s';d.style.background=['gold','#fff','#00e5ff'][i%3];document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}}
-function entra(){boom();$('splash').style.display='none'}
-function chiudi(){document.querySelectorAll('.panel').forEach(p=>p.style.display='none')}
-function mostra(id){let el=$(id),era=el.style.display=='block';chiudi();if(!era){el.style.display='block';el.scrollIntoView({behavior:'smooth'})}}
-let n=new Date(),oggi=n.toISOString().slice(0,10),adesso=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');
-['vdata','sdate','idate'].forEach(i=>$(i).value=oggi);['vora','sora','iora'].forEach(i=>$(i).value=adesso);
-$('meseScelto').value=oggi.slice(0,7);$('meseTitolo').textContent="📅 "+NOMI[n.getMonth()]+" "+n.getFullYear();
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-</script>
-<script type="module">
-import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import{getFirestore,doc,onSnapshot,setDoc}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-const $=id=>document.getElementById(id);
-const NOMI=["Gennaio","Febbraio","Marzo","Aprile","Maggio","Giugno","Luglio","Agosto","Settembre","Ottobre","Novembre","Dicembre"];
-const OBIETTIVO=13000;
-const app=initializeApp({apiKey:"AIzaSyAn5VHlplN0ijg_gvGNrBvAzuseyr3UxMo",authDomain:"tiron-transport.firebaseapp.com",projectId:"tiron-transport",storageBucket:"tiron-transport.firebasestorage.app",messagingSenderId:"1090627022546",appId:"1:1090627022546:web:95e31e0761eba88eedc70b"});
-const ref=doc(getFirestore(app),"app","dati");let items=[],trips=[],aperta=null;
-const meseOra=()=>new Date().toISOString().slice(0,7);
-const delMese=(d,m)=>(d||"").startsWith(m);
-onSnapshot(ref,s=>{let d=s.exists()?s.data():{};items=d.items||[];trips=d.trips||[];$('status').textContent="🟢 Collegato";render();if(aperta&&$('cronologia').style.display=='block')apri(aperta,false)},e=>$('status').textContent="🔴 Errore: "+e.message);
-async function save(){await setDoc(ref,{items,trips})}
-const fd=d=>{if(!d)return"";let p=d.split("-");return p[2]+"/"+p[1]+"/"+p[0]};
-const euro=v=>Number(v||0).toFixed(2)+" €";
-const htmlViaggio=t=>`<div class="item"><button class="del" onclick="delViaggio(${t.id})">✕</button><b>🧭 ${t.da} → ${t.a}</b><br>📅 ${fd(t.data)} 🕐 ${t.ora||"--:--"}<br>🛣️ ${t.km} km ⛽ Carburante: ${euro(t.carburante)}</div>`;
-const htmlMov=x=>`<div class="item"><button class="del" onclick="del(${x.id})">✕</button><b>${x.type=="incasso"?"💶":"⛽"} ${x.desc}</b><br>📅 ${fd(x.date)} 🕐 ${x.ora||"--:--"}${x.litri?"<br>⛽ "+x.litri+" litri":""}<br><span class="${x.type=="incasso"?"pos":"neg"}"><b>${x.type=="incasso"?"+":"-"}${euro(x.amount)}</b></span></div>`;
-const htmlCarb=l=>l.filter(t=>t.carburante>0).map(t=>`<div class="item"><b>⛽ Carburante ${t.da} → ${t.a}</b><br>📅 ${fd(t.data)} 🕐 ${t.ora||"--:--"} 🛣️ ${t.km} km<br><span class="neg"><b>-${euro(t.carburante)}</b></span></div>`).join("");
-window.apri=(tipo,scroll=true)=>{aperta=tipo;let m=meseOra(),h="";$('meseScelto').style.display=tipo=="mese"?"block":"none";let vM=trips.filter(t=>delMese(t.data,m));
-if(tipo=="incassi"){$('titoloCron').textContent="💶 Incassi di questo mese";let l=items.filter(x=>x.type=="incasso"&&delMese(x.date,m));h=l.length?l.map(htmlMov).join(""):"Nessun incasso questo mese."}
-if(tipo=="spese"){$('titoloCron').textContent="⛽ Spese di questo mese";h=(items.filter(x=>x.type=="spesa"&&delMese(x.date,m)).map(htmlMov).join("")+htmlCarb(vM))||"Nessuna spesa questo mese."}
-if(tipo=="viaggi"){$('titoloCron').textContent="🧭 Viaggi di questo mese";h=vM.length?vM.map(htmlViaggio).join(""):"Nessun viaggio questo mese."}
-if(tipo=="km"){$('titoloCron').textContent="🛣️ Km di questo mese";h=vM.length?vM.map(htmlViaggio).join("")+`<div class="item"><b>Totale: ${vM.reduce((s,t)=>s+Number(t.km||0),0)} km</b></div>`:"Nessun viaggio questo mese."}
-if(tipo=="mese"){let mese=$('meseScelto').value||m;$('titoloCron').textContent="📁 Cronologia "+NOMI[Number(mese.slice(5,7))-1]+" "+mese.slice(0,4);let v=trips.filter(t=>delMese(t.data,mese));let inc=items.filter(x=>x.type=="incasso"&&delMese(x.date,mese));let spe=items.filter(x=>x.type=="spesa"&&delMese(x.date,mese));let totI=inc.reduce((s,x)=>s+x.amount,0);let totS=spe.reduce((s,x)=>s+x.amount,0)+v.reduce((s,t)=>s+Number(t.carburante||0),0);let totKm=v.reduce((s,t)=>s+Number(t.km||0),0);let totLitri=spe.reduce((s,x)=>s+Number(x.litri||0),0);h=`<div class="item">💶 Incassi: <b class="pos">${euro(totI)}</b><br>⛽ Spese: <b class="neg">${euro(totS)}</b><br>🏦 Saldo mese: <b>${euro(totI-totS)}</b><br>🧭 Viaggi: <b>${v.length}</b> 🛣️ Km: <b>${totKm} km</b><br>⛽ Litri del mese: <b>${totLitri} litri</b></div>`+"<h4>🧭 Viaggi del mese</h4>"+(v.length?v.map(htmlViaggio).join(""):"Nessuno")+"<h4>💶 Incassi del mese</h4>"+(inc.length?inc.map(htmlMov).join(""):"Nessuno")+"<h4>⛽ Spese del mese</h4>"+((spe.map(htmlMov).join("")+htmlCarb(v))||"Nessuna")}
-chiudi();$('listaCron').innerHTML=h;$('cronologia').style.display='block';if(scroll)$('cronologia').scrollIntoView({behavior:'smooth'})};
-window.addViaggio=async()=>{if(!$('da').value.trim()||!$('a').value.trim())return alert("Metti da dove e a dove");let v={};v.id=Date.now();v.da=$('da').value.trim();v.a=$('a').value.trim();v.data=$('vdata').value;v.ora=$('vora').value;v.km=parseFloat($('km').value)||0;v.carburante=parseFloat($('carburante').value)||0;trips.unshift(v);$('da').value=$('a').value=$('km').value=$('carburante').value="";await save();boom();apri('viaggi')};
-window.addMov=async t=>{let p=t=="spesa"?"s":"i",a=parseFloat($(p+'amount').value);if(!$(p+'desc').value.trim()||!a)return alert("Compila descrizione e importo");let mov={};mov.id=Date.now();mov.type=t;mov.desc=$(p+'desc').value.trim();mov.amount=a;mov.date=$(p+'date').value;mov.ora=$(p+'ora').value;if(t=="spesa")mov.litri=parseFloat($('slitri').value)||0;items.unshift(mov);$(p+'desc').value=$(p+'amount').value="";if(t=="spesa")$('slitri').value="";await save();boom();apri(t=="incasso"?'incassi':'spese')};
-window.delViaggio=async id=>{if(confirm("Cancellare questo viaggio per tutti?")){trips=trips.filter(x=>x.id!=id);await save()}};
-window.del=async id=>{if(confirm("Cancellare per tutti?")){items=items.filter(x=>x.id!=id);await save()}};
-function render(){let m=meseOra(),v=trips.filter(t=>delMese(t.data,m));let inc=items.filter(x=>x.type=="incasso"&&delMese(x.date,m)).reduce((s,x)=>s+x.amount,0);let spe=items.filter(x=>x.type=="spesa"&&delMese(x.date,m)).reduce((s,x)=>s+x.amount,0)+v.reduce((s,t)=>s+Number(t.carburante||0),0);let perc=Math.min(100,Math.round(inc/OBIETTIVO*100));let now=new Date();$('saldo').textContent=euro(inc-spe);$('saldoSub').textContent=NOMI[now.getMonth()]+" "+now.getFullYear()+" · Da incassare: "+euro(Math.max(0,OBIETTIVO-inc));$('barraFill').style.width=perc+"%";$('obiettivoTxt').textContent="🎯 Obiettivo incassi: "+euro(inc)+" / "+euro(OBIETTIVO)+" ("+perc+"%)";$('tin').textContent=euro(inc);$('tout').textContent=euro(spe);$('nViaggi').textContent=v.length;$('kmMese').textContent=v.reduce((s,t)=>s+Number(t.km||0),0)+" km"}
-</script></body></html>
+<div class="
