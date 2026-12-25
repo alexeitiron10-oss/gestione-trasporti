@@ -15,52 +15,18 @@ body{margin:0;color:#fff;min-height:100vh;overflow-x:hidden;background:#02030a}
 body::before{content:"";position:fixed;inset:-50%;z-index:-2;background:radial-gradient(circle at 20% 20%,rgba(255,190,0,.38),transparent 32%),radial-gradient(circle at 85% 15%,rgba(0,229,255,.28),transparent 34%),radial-gradient(circle at 50% 95%,rgba(160,0,255,.20),transparent 38%),linear-gradient(165deg,#02030a,#0d0a02 55%,#000);animation:muovi 14s ease-in-out infinite alternate}
 body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(0,229,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.055) 1px,transparent 1px);background-size:42px 42px}
 @keyframes muovi{from{transform:translate(-2%,-1%)}to{transform:translate(2%,2%)}}
-#splash{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(circle at 50% 30%,rgba(255,190,0,.35),transparent 55%),linear-gradient(160deg,#050505,#141004 60%,#000)}
+#splash{position:fixed;inset:0;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(circle at 50% 30%,rgba(255,190,0,.35),transparent 55%),linear-gradient(160deg,#050505,#141004 60%,#000);transition:opacity .55s,transform .55s}
+#splash.via{opacity:0;transform:scale(1.25);pointer-events:none}
 #splash .truck{font-size:90px;animation:bounce 1.2s ease-in-out infinite}
+#splash.partenza .truck{animation:parti .8s ease-in forwards}
+@keyframes parti{0%{transform:translateX(0) scale(1)}25%{transform:translateX(-28px) scale(.94) rotate(-3deg)}100%{transform:translateX(120vw) scale(1.25) rotate(3deg)}}
 @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
 #splash h1{font-size:40px;margin:16px 0 6px;animation:none}
+#splash.partenza h1,#splash.partenza p{animation:zoomVia .7s ease-in forwards}
+@keyframes zoomVia{to{transform:scale(1.6);opacity:0;letter-spacing:10px}}
 #splash p{font-size:21px;color:#ffe27a;margin:6px 0 28px}
-button{background:linear-gradient(90deg,#ff9500,#ffd60a);border:0;padding:15px 22px;border-radius:999px;font-weight:900;font-size:16px;color:#111;box-shadow:0 6px 22px rgba(255,190,0,.45)}
-header{padding:24px 10px 8px;text-align:center;overflow:hidden}
-header h1{margin:0;font-size:clamp(30px,9vw,44px);line-height:1.15;letter-spacing:3px;font-weight:900;animation:titolo 1.8s ease-in-out infinite}
-@keyframes titolo{0%,100%{transform:translateX(-14px) translateY(0) scale(1)}50%{transform:translateX(14px) translateY(-8px) scale(1.04)}}
-h1 .testo{background:linear-gradient(90deg,#fff3b0,#ffc400,#7df9ff,#fff,#ff9500,#fff3b0);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brilla 2s linear infinite}
-@keyframes brilla{to{background-position:220% 0}}
-.truckTitle{display:inline-block;animation:guida 1.2s ease-in-out infinite}
-@keyframes guida{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-12px) rotate(6deg)}}
-#meseTitolo{margin:10px 0 0;color:#9beaff;letter-spacing:3px;text-transform:uppercase;font-size:12px;animation:titolo 1.8s ease-in-out infinite}
-main{max-width:720px;margin:auto;padding:10px 14px 34px}
-#status{width:fit-content;margin:4px auto 12px;padding:6px 14px;border-radius:999px;background:rgba(0,229,255,.10);border:1px solid rgba(0,229,255,.55);color:#7df9ff;font-size:13px;font-weight:700}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.card{background:linear-gradient(150deg,rgba(255,255,255,.11),rgba(255,255,255,.02));border:1px solid rgba(0,229,255,.35);border-radius:24px;padding:16px;margin:10px 0;box-shadow:0 10px 28px rgba(0,0,0,.55);backdrop-filter:blur(12px)}
-.grid .card{margin:0;min-height:104px;cursor:pointer;position:relative;overflow:hidden}
-.grid .card::before{content:"";position:absolute;top:0;left:14px;right:14px;height:2px;background:linear-gradient(90deg,transparent,#00e5ff,#ffd60a,transparent)}
-.label{color:#eafcff;font-size:16px}
-.big{font-size:29px;margin-top:10px;font-weight:900;color:#fff;text-shadow:0 0 8px rgba(255,214,10,.85),0 0 22px rgba(0,229,255,.55)}
-.saldoCard{margin:0 0 11px;padding:20px;background:linear-gradient(140deg,rgba(255,190,0,.22),rgba(255,255,255,.04) 55%,rgba(0,220,255,.08));border-color:rgba(255,210,0,.65)}
-.saldoLabel{color:#ffd60a;letter-spacing:3px;font-size:12px;font-weight:900}
-.saldoBig{font-size:48px;line-height:1.05;font-weight:900;margin:8px 0 5px}
-#saldoSub{color:#e8e8e8;font-size:15px}
-.barra{height:12px;background:rgba(255,255,255,.15);border-radius:999px;overflow:hidden;margin:14px 0 9px}
-#barraFill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#ff9500,#ffd60a,#2eff8f);transition:width .6s}
-#obiettivoTxt{color:#ffe27a;font-size:15px}
-.azioni{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:11px}
-.azioni .card{margin:0;padding:14px 2px 12px;text-align:center;cursor:pointer;border-radius:22px}
-.azioni .ico{font-size:36px}
-.azioni b{display:block;margin-top:6px;font-size:13px}
-input{width:100%;padding:14px;margin:6px 0;border-radius:14px;border:1px solid rgba(0,229,255,.45);background:rgba(0,10,20,.70);color:#fff;font-size:16px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.item{padding:13px 0;border-bottom:1px solid rgba(0,229,255,.18);line-height:1.55}
-.del{background:#ff3b30;color:#fff;padding:6px 11px;float:right;box-shadow:none}
-.pos{color:#2eff8f}.neg{color:#ff6b6b}
-.panel{display:none}#meseScelto{display:none}
-h3{color:#7df9ff}
-.confetti{position:fixed;top:-10px;width:10px;height:16px;background:gold;z-index:99;animation:fall 2.5s linear forwards}
-@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
-</style></head><body>
-<div id="splash"><div class="truck">🚛</div><h1><span class="testo">TIRON TRASPORT</span></h1><p>Benvenuto!<br>Pronto per spaccare? 🔥</p><button onclick="entra()">🔥 ANDIAMO A SPACCARE</button></div>
-<header><h1><span class="truckTitle">🚛</span> <span class="testo">TIRON<br>TRASPORT</span></h1><p id="meseTitolo"></p></header>
-<main><p id="status">Connessione...</p>
-<div class="card saldoCard"><div class="saldoLabel">SALDO DEL MESE</div><div class="saldoBig" id="saldo">0.00 €</div><div id="saldoSub"></div><div class="barra"><div id="barraFill"></div></div><div id="obiettivoTxt">🎯 Obiettivo incassi: 0.00 € / 13000.00 € (0%)</div></div>
-<div class="grid">
-<div class="
+#btnEntra{position:relative;z-index:1000;font-size:20px;padding:20px 30px;animation:pulsa 1.4s ease-in-out infinite}
+@keyframes pulsa{0%,100%{transform:scale(1);box-shadow:0 6px 22px rgba(255,190,0,.45)}50%{transform:scale(1.06);box-shadow:0 0 38px rgba(255,190,0,.95)}}
+#splash.partenza #btnEntra{animation:esplodi .55s ease-out forwards}
+@keyframes esplodi{to{transform:scale(2.2);opacity:0}}
+#lampo{position:fixed;inset:0;background
