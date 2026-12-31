@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#050505">
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}</script>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{font-family:system-ui,Arial,sans-serif;margin:0;padding:16px 14px 104px;color:#fff;min-height:100vh;background:radial-gradient(500px 260px at 15% -5%,rgba(245,215,110,.38),transparent),radial-gradient(420px 240px at 105% 12%,rgba(180,83,9,.34),transparent),linear-gradient(180deg,#0a0908,#050505)}
@@ -15,6 +16,8 @@ section{animation:entra .35s ease}
 @keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes colori{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
 @keyframes bordo{0%{border-color:#f5d76e;box-shadow:0 0 14px rgba(245,215,110,.55)}33%{border-color:#ff2d95;box-shadow:0 0 14px rgba(255,45,149,.55)}66%{border-color:#00d4ff;box-shadow:0 0 14px rgba(0,212,255,.55)}100%{border-color:#f5d76e;box-shadow:0 0 14px rgba(245,215,110,.55)}}
+@keyframes entraHome{0%{opacity:0;transform:scale(.92) translateY(50px)}60%{opacity:1;transform:scale(1.02) translateY(-6px)}100%{opacity:1;transform:scale(1) translateY(0)}}
+.home-animata{animation:entraHome .8s cubic-bezier(.2,.9,.3,1.2)}
 .top{display:flex;justify-content:space-between;align-items:center;margin:6px 0 14px}
 h1{font-size:24px;margin:0;letter-spacing:1px;background:linear-gradient(90deg,#fff7d6,#f5d76e,#ff2d95,#00d4ff,#f5d76e);background-size:300% 100%;animation:colori 5s linear infinite;-webkit-background-clip:text;background-clip:text;color:transparent}
 .bell{width:50px;height:50px;border-radius:17px;border:2px solid #f5d76e;background:rgba(255,255,255,.07);font-size:22px;animation:bordo 4s linear infinite}
@@ -58,7 +61,7 @@ button:active{transform:scale(.98)}
 </head>
 <body>
 
-<div id="splash" style="position:fixed;inset:0;z-index:999;background:linear-gradient(rgba(0,0,0,.15),rgba(0,0,0,.88)),url('BANNER.jpg') center/cover no-repeat #000;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:34px 22px;transition:opacity .6s,transform .6s">
+<div id="splash" style="position:fixed;inset:0;z-index:999;background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.65)),url('BANNER.jpeg') center/cover no-repeat #000;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:34px 22px;transition:opacity .7s,transform .7s">
 <div style="font-size:38px;font-weight:900;line-height:1.05;margin:12px 0;text-shadow:0 6px 24px #000">BENVENUTO<br>PRONTO A<br><span style="color:#f5d76e">SPACCARE</span> OGGI?</div>
 <div style="color:#fef3c7;margin-bottom:24px">Obiettivo del mese: 13.000 € 🎯</div>
 <button id="entraBtn" onclick="entra()" style="max-width:340px;width:100%;font-size:19px;padding:18px;transition:transform .25s">🔥 ANDIAMO A SPACCARE</button>
@@ -157,13 +160,24 @@ button:active{transform:scale(.98)}
 
 <script>
 var entrato=false;
+function coriandoli(){
+ if(typeof confetti!=="function")return;
+ var colori=['#f5d76e','#fff7d6','#ff2d95','#00d4ff','#b45309'];
+ confetti({particleCount:160,spread:100,origin:{y:.65},colors:colori,zIndex:2000});
+ setTimeout(function(){confetti({particleCount:90,angle:60,spread:70,origin:{x:0,y:.7},colors:colori,zIndex:2000});},180);
+ setTimeout(function(){confetti({particleCount:90,angle:120,spread:70,origin:{x:1,y:.7},colors:colori,zIndex:2000});},320);
+}
 function entra(){
  if(entrato)return;entrato=true;
  var b=document.getElementById('entraBtn'),s=document.getElementById('splash');
+ coriandoli();
  b.style.transform='scale(.92)';
  setTimeout(function(){b.style.transform='scale(1.08)';},150);
- setTimeout(function(){s.style.opacity='0';s.style.transform='scale(1.15)';},350);
- setTimeout(function(){s.style.display='none';},950);
+ setTimeout(function(){s.style.opacity='0';s.style.transform='scale(1.25)';},650);
+ setTimeout(function(){
+  s.style.display='none';
+  document.getElementById('home').classList.add('home-animata');
+ },1350);
 }
 setTimeout(function(){document.getElementById('entraBtn').click();},4000);
 
