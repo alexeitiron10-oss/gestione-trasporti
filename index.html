@@ -1,116 +1,272 @@
-<!DOCTYPE html><html lang="it"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TIRON TRASPORT</title>
-<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
-<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#000">
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiron Trasport</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#050505">
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}</script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 <style>
-*{box-sizing:border-box;font-family:Arial}
-body{margin:0;color:#fff;background:radial-gradient(circle at 15% 0,rgba(255,190,0,.35),transparent 40%),radial-gradient(circle at 95% 15%,rgba(0,229,255,.25),transparent 35%),linear-gradient(160deg,#050505,#121005,#000);min-height:100vh}
-header{text-align:center;padding:24px 10px 6px;overflow:hidden}
-h1{margin:0;font-size:38px;letter-spacing:3px;animation:t 1.8s ease-in-out infinite}
-@keyframes t{0%,100%{transform:translateX(-12px)}50%{transform:translateX(12px) translateY(-6px)}}
-h1 span{background:linear-gradient(90deg,#fff3b0,#ffc400,#7df9ff,#fff,#ff9500);background-size:220%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:b 2s linear infinite}
-@keyframes b{to{background-position:220%}}
-#mese{color:#9beaff;letter-spacing:3px;text-transform:uppercase;font-size:12px}
-main{max-width:720px;margin:auto;padding:10px 14px 34px}
-#status{width:fit-content;margin:4px auto 12px;padding:6px 14px;border:1px solid #00e5ff;border-radius:99px;color:#7df9ff;font-size:13px}
-.card{background:rgba(255,255,255,.07);border:1px solid rgba(0,229,255,.4);border-radius:24px;padding:17px;margin:10px 0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.grid .card{margin:0;min-height:102px}
-.big{font-size:29px;font-weight:900;margin-top:10px;color:#ffd60a}
-.saldo{border-color:#ffd60a;background:linear-gradient(140deg,rgba(255,190,0,.22),rgba(0,220,255,.08))}
-#saldo{font-size:48px;font-weight:900;margin:8px 0}
-.barra{height:12px;background:#ffffff26;border-radius:99px;overflow:hidden;margin:14px 0 9px}
-#fill{height:100%;width:0;background:linear-gradient(90deg,#ff9500,#ffd60a,#2eff8f)}
-.azioni{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:11px}
-.azioni .card{margin:0;text-align:center;padding:14px 2px}.ico{font-size:36px}.azioni b{display:block;font-size:13px;margin-top:6px}
-button{width:100%;background:linear-gradient(90deg,#ff9500,#ffd60a);border:0;padding:15px;border-radius:99px;font-weight:900;font-size:16px}
-input{width:100%;padding:14px;margin:6px 0;border-radius:14px;border:1px solid #00e5ff88;background:#000a;color:#fff;font-size:16px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.item{padding:13px 0;border-bottom:1px solid #ffffff2a;line-height:1.55}
-.del{width:auto;float:right;background:#ff3b30;color:#fff;padding:6px 11px}
-.pos{color:#2eff8f}.neg{color:#ff6b6b}.panel{display:none}h3{color:#7df9ff}
-</style></head><body>
-<header><h1>🚛 <span>TIRON<br>TRASPORT</span></h1><p id="mese"></p></header>
-<main><p id="status">Connessione...</p>
-<div class="card saldo"><b style="color:#ffd60a;letter-spacing:3px">SALDO DEL MESE</b>
-<div id="saldo">0.00 €</div><div id="sub"></div>
-<div class="barra"><div id="fill"></div></div><div id="obiettivo" style="color:#ffe27a"></div></div>
-<div class="grid">
-<div class="card" onclick="apri('incassi')">💶 Incassi<div class="big" id="tin"></div></div>
-<div class="card" onclick="apri('spese')">⛽ Spese<div class="big" id="tout"></div></div>
-<div class="card" onclick="apri('viaggi')">🧭 Viaggi<div class="big" id="nv"></div></div>
-<div class="card" onclick="apri('km')">🛣️ Km del mese<div class="big" id="kmM"></div></div>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:system-ui,Arial,sans-serif;margin:0;padding:16px 14px 104px;color:#fff;min-height:100vh;background:radial-gradient(500px 260px at 15% -5%,rgba(245,215,110,.38),transparent),radial-gradient(420px 240px at 105% 12%,rgba(180,83,9,.34),transparent),linear-gradient(180deg,#0a0908,#050505)}
+section{animation:entra .35s ease}
+@keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes colori{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes bordo{0%{border-color:#f5d76e;box-shadow:0 0 14px rgba(245,215,110,.55)}33%{border-color:#ff2d95;box-shadow:0 0 14px rgba(255,45,149,.55)}66%{border-color:#00d4ff;box-shadow:0 0 14px rgba(0,212,255,.55)}100%{border-color:#f5d76e;box-shadow:0 0 14px rgba(245,215,110,.55)}}
+.top{display:flex;justify-content:space-between;align-items:center;margin:6px 0 14px}
+h1{font-size:24px;margin:0;letter-spacing:1px;background:linear-gradient(90deg,#fff7d6,#f5d76e,#ff2d95,#00d4ff,#f5d76e);background-size:300% 100%;animation:colori 5s linear infinite;-webkit-background-clip:text;background-clip:text;color:transparent}
+.bell{width:50px;height:50px;border-radius:17px;border:2px solid #f5d76e;background:rgba(255,255,255,.07);font-size:22px;animation:bordo 4s linear infinite}
+.hero{display:flex;justify-content:space-between;align-items:center;gap:14px;border-radius:30px;padding:22px;position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(28,25,23,.96),rgba(68,64,60,.9) 55%,rgba(180,83,9,.95));border:2px solid #f5d76e;animation:bordo 4s linear infinite}
+.hero small{color:#fde68a;font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:11px}
+.balance{font-size:39px;font-weight:900;margin:8px 0}
+.hero p{margin:0;color:#fef3c7;font-size:14px}
+.profile{width:106px;height:106px;object-fit:cover;border-radius:50%;border:3px solid #f5d76e;flex-shrink:0;background:#000;animation:bordo 4s linear infinite}
+.progress{height:12px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden;margin-top:16px}
+.progress div{height:100%;background:linear-gradient(90deg,#b45309,#f5d76e,#ff2d95,#00d4ff);background-size:300% 100%;animation:colori 4s linear infinite;transition:width .6s}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.035));border:2px solid #f5d76e;border-radius:26px;padding:17px;margin:14px 0;animation:bordo 5s linear infinite}
+.stat{margin:0}.stat small{color:#d6d3d1;font-weight:700}.stat b{display:block;font-size:22px;margin-top:7px}
+h2{font-size:18px;margin:2px 0 14px;color:#f5d76e}
+input,select,button{width:100%;padding:15px;margin:6px 0;border-radius:17px;border:0;font-size:16px;font-family:inherit}
+input,select{background:rgba(0,0,0,.55);color:#fff;border:1px solid rgba(245,215,110,.4);outline:none}
+button{background:linear-gradient(90deg,#b45309,#f5d76e,#ff2d95,#00d4ff,#f5d76e);background-size:300% 100%;animation:colori 5s linear infinite;color:#111;font-weight:900}
+button:active{transform:scale(.98)}
+.red{background:rgba(220,38,38,.16);color:#fca5a5;border:1px solid rgba(248,113,113,.3);animation:none}
+.gray{background:rgba(255,255,255,.08);color:#e7e5e4;border:1px solid #44403c;animation:none}
+.row{background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.15);padding:14px;border-radius:19px;margin:10px 0;line-height:1.5}
+.hidden{display:none}.warn{color:#fde68a}.bad{color:#fca5a5}.muted{color:#a8a29e;font-size:14px}
+.badge{display:inline-block;padding:4px 9px;border-radius:999px;font-size:12px;font-weight:800;background:rgba(34,197,94,.16);color:#86efac}
+.badge.no{background:rgba(249,115,22,.16);color:#fdba74}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.quick button{background:rgba(255,255,255,.07);border:2px solid #f5d76e;color:#fff;padding:14px 4px;font-size:12px;animation:bordo 4s linear infinite}
+.quick span{display:block;font-size:24px;margin-bottom:5px}
+.chart{display:flex;align-items:flex-end;gap:10px;height:155px;padding-top:10px}
+.month{flex:1;text-align:center;color:#a8a29e;font-size:11px}
+.bars{display:flex;align-items:flex-end;justify-content:center;gap:4px;height:118px;margin-bottom:7px}
+.bar{width:13px;border-radius:8px 8px 3px 3px;min-height:4px}
+.bar.inc{background:linear-gradient(180deg,#fff7d6,#f5d76e,#b45309)}
+.bar.spe{background:linear-gradient(180deg,#fca5a5,#dc2626)}
+.nav{position:fixed;left:12px;right:12px;bottom:12px;display:grid;grid-template-columns:repeat(6,1fr);gap:4px;background:rgba(8,8,8,.9);border:2px solid #f5d76e;padding:8px;border-radius:26px;z-index:10;animation:bordo 4s linear infinite}
+.nav button{background:transparent;padding:9px 1px;font-size:10px;margin:0;color:#e7e5e4;animation:none}
+.nav span{display:block;font-size:20px;margin-bottom:3px}
+.foto{width:100%;max-height:260px;object-fit:contain;border-radius:16px;margin-top:10px;background:#000}
+#anteprima{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;padding:18px}
+#anteprima .box{background:#171412;border:2px solid #f5d76e;border-radius:26px;padding:18px;width:100%;max-width:430px;max-height:92vh;overflow:auto;animation:bordo 4s linear infinite}
+</style>
+</head>
+<body>
+
+<div id="splash" style="position:fixed;inset:0;z-index:999;background:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.88)),url('banner.jpg') center/cover;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:34px 22px">
+<div style="font-size:13px;letter-spacing:4px;color:#f5d76e;font-weight:900">TIRON TRASPORT</div>
+<div style="font-size:42px;font-weight:900;line-height:1.05;margin:12px 0;text-shadow:0 6px 24px #000">BENVENUTO<br>PRONTO A<br><span style="color:#f5d76e">SPACCARE</span> OGGI?</div>
+<div style="color:#fef3c7;margin-bottom:24px">Obiettivo del mese: 13.000 € 🎯</div>
+<button id="entraBtn" onclick="entra()" style="max-width:340px;font-size:19px;padding:18px">🔥 ANDIAMO A SPACCARE</button>
 </div>
-<div class="azioni">
-<div class="card" onclick="mostra('fv')"><span class="ico">🧭</span><b>Viaggio</b></div>
-<div class="card" onclick="mostra('fs')"><span class="ico">⛽</span><b>Spesa</b></div>
-<div class="card" onclick="mostra('fi')"><span class="ico">💶</span><b>Incasso</b></div>
-<div class="card" onclick="apri('mese')"><span class="ico">📁</span><b>Cronologia</b></div>
-</div>
-<div class="card panel" id="cron"><h3 id="tit"></h3>
-<input type="month" id="ms" style="display:none" onchange="apri('mese')">
-<div id="lista"></div><button onclick="chiudi()">CHIUDI</button></div>
-<div class="card panel" id="fv"><h3>🧭 Viaggio</h3>
-<div class="row"><input id="da" placeholder="Da dove?"><input id="a" placeholder="A dove?"></div>
-<div class="row"><input id="vd" type="date"><input id="vo" type="time"></div>
-<div class="row"><input id="km" type="number" placeholder="Chilometri"><input id="carb" type="number" placeholder="Carburante €"></div>
-<button onclick="addV()">SALVA VIAGGIO</button></div>
-<div class="card panel" id="fs"><h3>⛽ Spesa</h3>
-<input id="sd" placeholder="Descrizione">
-<div class="row"><input id="sa" type="number" placeholder="Importo €"><input id="sda" type="date"></div>
-<input id="sl" type="number" placeholder="⛽ Litri (non obbligatorio)"><input id="so" type="time">
-<button onclick="addM('spesa')">SALVA SPESA</button></div>
-<div class="card panel" id="fi"><h3>💶 Incasso</h3>
-<input id="id2" placeholder="Descrizione">
-<div class="row"><input id="ia" type="number" placeholder="Importo €"><input id="ida" type="date"></div>
-<input id="io" type="time"><button onclick="addM('incasso')">SALVA INCASSO</button></div>
-</main>
+
+<div id="anteprima"><div class="box">
+<h2>🧾 Ho letto la ricevuta</h2>
+<img id="antFoto" class="foto">
+<div class="row" id="antTesto"></div>
+<label class="muted">Importo €</label><input type="number" step="0.01" id="antImporto">
+<label class="muted">Litri</label><input type="number" step="0.01" id="antLitri">
+<button onclick="accettaRicevuta()">✅ Accetta e riempi</button>
+<button class="gray" onclick="chiudiAnteprima()">Annulla</button>
+</div></div>
+
+<div class="top"><h1>TIRON TRASPORT</h1><button class="bell" onclick="notifiche()">🔔</button></div>
+
+<section id="home">
+<div class="hero"><div style="flex:1"><small>Saldo del mese</small><div class="balance" id="balance">0 €</div><p id="heroText"></p>
+<div class="progress"><div id="progressBar" style="width:0%"></div></div>
+<p id="obiettivo" style="margin-top:8px"></p><p id="messaggio" style="margin-top:8px;font-weight:800;color:#fff7d6"></p></div>
+<img class="profile" src="icon-512.png"></div>
+<div class="grid" id="totals"></div>
+<div class="quick">
+<button onclick="show('viaggi')"><span>🧭</span>Viaggio</button>
+<button onclick="show('spese')"><span>⛽</span>Spesa</button>
+<button onclick="show('incassi')"><span>💶</span>Incasso</button>
+<button onclick="show('cronologia')"><span>🗂️</span>Cronologia</button></div>
+<div class="card"><h2>📊 Ultimi 6 mesi</h2><div class="muted">Oro = incassi · Rosso = spese</div><div class="chart" id="chart"></div></div>
+<div class="card"><h2>⚠️ Scadenze vicine</h2><div id="near"></div></div>
+<div class="card"><h2>💾 Backup dati</h2><button onclick="backup()">Scarica backup</button>
+<label class="muted">Ripristina backup:</label><input type="file" accept=".json" onchange="ripristina(this)"></div>
+</section>
+
+<section id="viaggi" class="card hidden"><h2>🧭 Nuovo viaggio</h2>
+<input type="date" id="vData"><input id="vCliente" placeholder="Cliente">
+<input id="vTratta" placeholder="Da - A"><input type="number" id="vKm" placeholder="Km">
+<input type="number" id="vPrezzo" placeholder="Prezzo €">
+<select id="vPagato"><option value="No">Non pagato</option><option value="Si">Pagato</option></select>
+<button onclick="addViaggio()">Salva viaggio</button><div id="listViaggi"></div></section>
+
+<section id="spese" class="card hidden"><h2>⛽ Nuova spesa</h2>
+<input type="date" id="sData">
+<select id="sCat"><option>Carburante</option><option>Autostrada</option><option>Manutenzione</option><option>Gomme</option><option>Assicurazione</option><option>Altro</option></select>
+<input type="number" step="0.01" id="sImporto" placeholder="Importo €">
+<input type="number" step="0.01" id="sLitri" placeholder="Litri gasolio, se carburante">
+<input id="sNote" placeholder="Note">
+<label class="muted">📸 Foto ricevuta, la leggo io:</label>
+<input type="file" id="sFoto" accept="image/*" capture="environment" onchange="leggiRicevuta(this)">
+<img id="sFotoPreview" class="foto hidden">
+<div id="ocrStato" class="muted"></div>
+<button onclick="addSpesa()">Salva spesa</button><div id="listSpese"></div></section>
+
+<section id="incassi" class="card hidden"><h2>💶 Nuovo incasso</h2>
+<input type="date" id="iData"><input id="iCliente" placeholder="Cliente">
+<input type="number" id="iImporto" placeholder="Importo €">
+<button onclick="addIncasso()">Salva incasso</button><div id="listIncassi"></div></section>
+
+<section id="scadenze" class="card hidden"><h2>📅 Scadenze</h2>
+<input id="scNome" placeholder="Nome scadenza"><input type="date" id="scData">
+<input type="number" id="scImporto" placeholder="Importo €">
+<select id="scRipete"><option value="0">Non si ripete</option><option value="1">Ogni mese</option><option value="3">Ogni 3 mesi</option><option value="12">Ogni anno</option><option value="24">Ogni 2 anni</option><option value="60">Ogni 5 anni</option></select>
+<button onclick="addScadenza()">Aggiungi scadenza</button><div id="listScadenze"></div></section>
+
+<section id="cronologia" class="card hidden"><h2>🗂️ Cronologia</h2>
+<div class="muted">Ogni mese si salva qui da solo, foto ricevute comprese.</div>
+<div id="listCronologia"></div>
+<button class="gray" onclick="chiudiMese(true)">Chiudi mese adesso</button></section>
+
+<nav class="nav">
+<button onclick="show('home')"><span>🏠</span>Home</button>
+<button onclick="show('viaggi')"><span>🧭</span>Viaggi</button>
+<button onclick="show('spese')"><span>⛽</span>Spese</button>
+<button onclick="show('incassi')"><span>💶</span>Incassi</button>
+<button onclick="show('scadenze')"><span>📅</span>Scadenze</button>
+<button onclick="show('cronologia')"><span>🗂️</span>Storia</button>
+</nav>
+
 <script>
-const $=i=>document.getElementById(i),NOMI=["Gennaio","Febbraio","Marzo","Aprile","Maggio","Giugno","Luglio","Agosto","Settembre","Ottobre","Novembre","Dicembre"];
-let n=new Date(),oggi=n.toISOString().slice(0,10),ora=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');
-['vd','sda','ida'].forEach(i=>$(i).value=oggi);['vo','so','io'].forEach(i=>$(i).value=ora);
-$('ms').value=oggi.slice(0,7);$('mese').textContent='📅 '+NOMI[n.getMonth()]+' '+n.getFullYear();
-function chiudi(){document.querySelectorAll('.panel').forEach(p=>p.style.display='none')}
-function mostra(id){let e=$(id),v=e.style.display=='block';chiudi();if(!v){e.style.display='block';e.scrollIntoView({behavior:'smooth'})}}
-</script><script type="module">
-import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import{getFirestore,doc,onSnapshot,setDoc}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-const $=i=>document.getElementById(i),NOMI=["Gennaio","Febbraio","Marzo","Aprile","Maggio","Giugno","Luglio","Agosto","Settembre","Ottobre","Novembre","Dicembre"];
-const app=initializeApp({apiKey:"AIzaSyAn5VHlplN0ijg_gvGNrBvAzuseyr3UxMo",authDomain:"tiron-transport.firebaseapp.com",projectId:"tiron-transport",storageBucket:"tiron-transport.firebasestorage.app",messagingSenderId:"1090627022546",appId:"1:1090627022546:web:95e31e0761eba88eedc70b"});
-const ref=doc(getFirestore(app),"app","dati");let items=[],trips=[],aperta='';
-const mo=()=>new Date().toISOString().slice(0,7),dm=(d,m)=>(d||'').startsWith(m),eu=v=>Number(v||0).toFixed(2)+' €';
-const fd=d=>d?d.slice(8,10)+'/'+d.slice(5,7)+'/'+d.slice(0,4):'';
-onSnapshot(ref,s=>{let d=s.data()||{};items=d.items||[];trips=d.trips||[];$('status').textContent='🟢 Collegato';render();if(aperta&&$('cron').style.display=='block')apri(aperta)},e=>$('status').textContent='🔴 '+e.message);
-const save=()=>setDoc(ref,{items,trips});
-const hv=t=>`<div class="item"><button class="del" onclick="delV(${t.id})">✕</button><b>🧭 ${t.da} → ${t.a}</b><br>📅 ${fd(t.data)} 🕐 ${t.ora||''}<br>🛣️ ${t.km} km ⛽ ${eu(t.carburante)}</div>`;
-const hm=x=>`<div class="item"><button class="del" onclick="del(${x.id})">✕</button><b>${x.type=='incasso'?'💶':'⛽'} ${x.desc}</b><br>📅 ${fd(x.date)} 🕐 ${x.ora||''}${x.litri?'<br>⛽ '+x.litri+' litri':''}<br><b class="${x.type=='incasso'?'pos':'neg'}">${x.type=='incasso'?'+':'-'}${eu(x.amount)}</b></div>`;
-const hc=l=>l.filter(t=>t.carburante>0).map(t=>`<div class="item"><b>⛽ Carburante ${t.da} → ${t.a}</b><br>📅 ${fd(t.data)} 🛣️ ${t.km} km<br><b class="neg">-${eu(t.carburante)}</b></div>`).join('');
-window.apri=tipo=>{aperta=tipo;let m=tipo=='mese'?($('ms').value||mo()):mo(),h='';
-$('ms').style.display=tipo=='mese'?'block':'none';
-let v=trips.filter(t=>dm(t.data,m)),inc=items.filter(x=>x.type=='incasso'&&dm(x.date,m)),spe=items.filter(x=>x.type=='spesa'&&dm(x.date,m));
-if(tipo=='incassi'){$('tit').textContent='💶 Incassi del mese';h=inc.map(hm).join('')||'Nessuno'}
-if(tipo=='spese'){$('tit').textContent='⛽ Spese del mese';h=spe.map(hm).join('')+hc(v)||'Nessuna'}
-if(tipo=='viaggi'||tipo=='km'){$('tit').textContent=tipo=='km'?'🛣️ Km del mese':'🧭 Viaggi del mese';h=v.map(hv).join('')||'Nessuno'}
-if(tipo=='mese'){let ti=inc.reduce((s,x)=>s+x.amount,0),ts=spe.reduce((s,x)=>s+x.amount,0)+v.reduce((s,t)=>s+ +t.carburante,0);
-$('tit').textContent='📁 '+NOMI[+m.slice(5,7)-1]+' '+m.slice(0,4);
-h=`<div class="item">💶 ${eu(ti)}<br>⛽ ${eu(ts)}<br>🏦 Saldo: <b>${eu(ti-ts)}</b><br>🧭 ${v.length} viaggi 🛣️ ${v.reduce((s,t)=>s+ +t.km,0)} km<br>⛽ ${spe.reduce((s,x)=>s+ +(x.litri||0),0)} litri</div><h4>🧭 Viaggi</h4>${v.map(hv).join('')||'Nessuno'}<h4>💶 Incassi</h4>${inc.map(hm).join('')||'Nessuno'}<h4>⛽ Spese</h4>${spe.map(hm).join('')+hc(v)||'Nessuna'}`}
-chiudi();$('lista').innerHTML=h;$('cron').style.display='block';$('cron').scrollIntoView({behavior:'smooth'})};
-window.addV=async()=>{if(!$('da').value||!$('a').value)return alert('Metti da dove e a dove');
-let v={};v.id=Date.now();v.da=$('da').value;v.a=$('a').value;v.data=$('vd').value;v.ora=$('vo').value;v.km=+$('km').value||0;v.carburante=+$('carb').value||0;
-trips.unshift(v);await save();apri('viaggi')};
-window.addM=async t=>{let p=t=='spesa'?'s':'i',d=$(p=='s'?'sd':'id2').value,a=+$(p+'a').value;
-if(!d||!a)return alert('Compila descrizione e importo');
-let x={};x.id=Date.now();x.type=t;x.desc=d;x.amount=a;x.date=$(p+'da').value;x.ora=$(p+'o').value;
-if(t=='spesa')x.litri=+$('sl').value||0;items.unshift(x);await save();apri(t=='incasso'?'incassi':'spese')};
-window.del=async id=>{if(confirm('Cancellare per tutti?')){items=items.filter(x=>x.id!=id);await save()}};
-window.delV=async id=>{if(confirm('Cancellare per tutti?')){trips=trips.filter(x=>x.id!=id);await save()}};
-function render(){let m=mo(),v=trips.filter(t=>dm(t.data,m));
-let inc=items.filter(x=>x.type=='incasso'&&dm(x.date,m)).reduce((s,x)=>s+x.amount,0);
-let spe=items.filter(x=>x.type=='spesa'&&dm(x.date,m)).reduce((s,x)=>s+x.amount,0)+v.reduce((s,t)=>s+ +t.carburante,0);
-let p=Math.min(100,Math.round(inc/13000*100)),now=new Date();
-$('saldo').textContent=eu(inc-spe);
-$('sub').textContent=NOMI[now.getMonth()]+' '+now.getFullYear()+' · Da incassare: '+eu(Math.max(0,13000-inc));
-$('fill').style.width=p+'%';$('obiettivo').textContent='🎯 Obiettivo incassi: '+eu(inc)+' / 13000.00 € ('+p+'%)';
-$('tin').textContent=eu(inc);$('tout').textContent=eu(spe);$('nv').textContent=v.length;
-$('kmM').textContent=v.reduce((s,t)=>s+ +t.km,0)+' km'}
-</script></body></html>
+function entra(){document.getElementById('splash').style.display='none';}
+setTimeout(function(){document.getElementById('entraBtn').click();},4000);
+
+var fotoRicevuta="";
+function leggiRicevuta(input){
+ var f=input.files[0];if(!f)return;
+ document.getElementById('ocrStato').textContent="⏳ Leggo la ricevuta, aspetta...";
+ var img=new Image();
+ img.onload=function(){
+  var c=document.createElement('canvas'),max=1000,sc=Math.min(1,max/Math.max(img.width,img.height));
+  c.width=img.width*sc;c.height=img.height*sc;
+  c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  fotoRicevuta=c.toDataURL('image/jpeg',0.72);
+  var p=document.getElementById('sFotoPreview');p.src=fotoRicevuta;p.classList.remove('hidden');
+  Tesseract.recognize(fotoRicevuta,'ita+eng').then(function(r){
+   var t=r.data.text,nums=(t.match(/\d+[.,]\d{2}/g)||[]).map(function(x){return parseFloat(x.replace(',','.'));});
+   var importo=nums.length?Math.max.apply(null,nums):"";
+   var m=t.match(/(\d+[.,]\d+)\s*(?:l|lt|litri)\b/i)||t.match(/(?:litri|quantita|qta)[^\d]*(\d+[.,]\d+)/i);
+   var litri=m?parseFloat(m[1].replace(',','.')):"";
+   if(!litri&&nums.length>1){var altri=nums.filter(function(n){return n!==importo&&n>5&&n<1000;});if(altri.length)litri=Math.max.apply(null,altri);}
+   document.getElementById('antFoto').src=fotoRicevuta;
+   document.getElementById('antImporto').value=importo;
+   document.getElementById('antLitri').value=litri;
+   document.getElementById('antTesto').innerHTML="Ho trovato:<br>💶 Importo: <b>"+(importo||"?")+" €</b><br>⛽ Litri: <b>"+(litri||"?")+" L</b><br><span class='muted'>Controlla, correggi se serve, poi Accetta.</span>";
+   document.getElementById('anteprima').style.display='flex';
+   document.getElementById('ocrStato').textContent="";
+  }).catch(function(){document.getElementById('ocrStato').textContent="Non riesco a leggerla, riempi a mano. La foto resta allegata.";});
+ };
+ img.src=URL.createObjectURL(f);
+}
+function accettaRicevuta(){
+ document.getElementById('sImporto').value=document.getElementById('antImporto').value;
+ document.getElementById('sLitri').value=document.getElementById('antLitri').value;
+ if(!document.getElementById('sData').value)document.getElementById('sData').value=new Date().toISOString().slice(0,10);
+ chiudiAnteprima();alert("Riempito ✅ Ora premi Salva spesa");
+}
+function chiudiAnteprima(){document.getElementById('anteprima').style.display='none';}
+
+var nomiMesi=["Gennaio","Febbraio","Marzo","Aprile","Maggio","Giugno","Luglio","Agosto","Settembre","Ottobre","Novembre","Dicembre"];
+var preset=["Assicurazione RCA","Bollo","Revisione","Taratura cronotachigrafo","Limitatore di velocita","Tagliando","Pneumatici invernali","Patente","CQC merci","Carta tachigrafica","Quota Albo Autotrasportatori","DURC","IVA","F24","INPS / INAIL","Rimborso accise gasolio"];
+function chiaveMese(d){return d.getFullYear()+"-"+(d.getMonth()+1);}
+function titoloMese(k){var p=k.split("-");return nomiMesi[Number(p[1])-1]+" "+p[0];}
+var db=JSON.parse(localStorage.getItem("trasporti")||"null");
+if(!db){db={viaggi:[],spese:[],incassi:[],scadenze:[],cronologia:[],meseCorrente:chiaveMese(new Date())};
+preset.forEach(function(n){db.scadenze.push({nome:n,data:"",importo:"",ripete:0});});}
+if(!db.cronologia)db.cronologia=[];if(!db.meseCorrente)db.meseCorrente=chiaveMese(new Date());
+function euro(n){return Number(n||0).toFixed(2)+" €";}
+function giorni(d){return Math.ceil((new Date(d)-new Date(new Date().toDateString()))/86400000);}
+function somma(l,c){var t=0;l.forEach(function(x){t+=Number(x[c]||0);});return t;}
+function chiudiMese(manuale){
+ if(manuale&&!confirm("Chiudo il mese?"))return;
+ if(db.viaggi.length||db.spese.length||db.incassi.length)
+  db.cronologia.unshift({mese:db.meseCorrente,viaggi:db.viaggi,spese:db.spese,incassi:db.incassi,totIncassi:somma(db.incassi,"importo"),totSpese:somma(db.spese,"importo"),totKm:somma(db.viaggi,"km")});
+ db.viaggi=[];db.spese=[];db.incassi=[];
+ db.scadenze=db.scadenze.filter(function(s){return !s.data||Number(s.ripete)>2||giorni(s.data)>60;});
+ db.meseCorrente=chiaveMese(new Date());save();
+ if(manuale)alert("Mese chiuso e salvato in Cronologia");}
+if(db.meseCorrente!==chiaveMese(new Date()))chiudiMese(false);
+function save(){try{localStorage.setItem("trasporti",JSON.stringify(db));}catch(e){alert("Memoria piena per le foto, fai un backup");}render();}
+function show(id){document.querySelectorAll("section").forEach(function(s){s.classList.add("hidden");});
+ var el=document.getElementById(id);el.classList.remove("hidden");window.scrollTo(0,0);}
+function val(id){return document.getElementById(id).value;}
+function addViaggio(){db.viaggi.unshift({data:val("vData"),cliente:val("vCliente"),tratta:val("vTratta"),km:val("vKm"),prezzo:val("vPrezzo"),pagato:val("vPagato")});save();alert("Viaggio salvato");}
+function addSpesa(){db.spese.unshift({data:val("sData"),cat:val("sCat"),importo:val("sImporto"),litri:val("sLitri"),note:val("sNote"),foto:fotoRicevuta});
+ fotoRicevuta="";document.getElementById('sFoto').value="";document.getElementById('sFotoPreview').classList.add('hidden');
+ save();alert("Spesa salvata con ricevuta 🧾");}
+function addIncasso(){db.incassi.unshift({data:val("iData"),cliente:val("iCliente"),importo:val("iImporto")});save();alert("Incasso salvato");}
+function addScadenza(){db.scadenze.unshift({nome:val("scNome"),data:val("scData"),importo:val("scImporto"),ripete:val("scRipete")});save();alert("Scadenza salvata");}
+function del(t,i){if(confirm("Cancello?")){db[t].splice(i,1);save();}}
+function segnaPagato(i){db.viaggi[i].pagato=db.viaggi[i].pagato==="Si"?"No":"Si";save();}
+function apriMese(i){document.getElementById("dettaglio"+i).classList.toggle("hidden");}
+function delMese(i){if(confirm("Cancello questo mese?")){db.cronologia.splice(i,1);save();}}
+function modificaScadenza(i){var s=db.scadenze[i],n=prompt("Nome",s.nome);if(n===null)return;
+ var d=prompt("Data AAAA-MM-GG",s.data);if(d===null)return;s.nome=n;s.data=d;s.importo=prompt("Importo €",s.importo);save();}
+function fatto(i){var s=db.scadenze[i];if(!s.data||!Number(s.ripete)){alert("Metti data e ripetizione");return;}
+ var d=new Date(s.data);d.setMonth(d.getMonth()+Number(s.ripete));s.data=d.toISOString().slice(0,10);save();}
+function notifiche(){if(!("Notification" in window)){alert("Notifiche non supportate");return;}
+ Notification.requestPermission().then(function(p){alert(p==="granted"?"Notifiche attive":"Notifiche non consentite");controlla();});}
+function controlla(){if(!("Notification" in window)||Notification.permission!=="granted")return;
+ db.scadenze.forEach(function(s){if(!s.data)return;var g=giorni(s.data);
+ if(g===30||g===7||g===1||g===0||g<0)new Notification("Scadenza: "+s.nome,{body:"Tra "+g+" giorni"});});}
+function backup(){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:"application/json"}));a.download="backup-tiron-trasport.json";a.click();}
+function ripristina(input){var f=input.files[0];if(!f)return;var r=new FileReader();
+ r.onload=function(){db=JSON.parse(r.result);save();alert("Backup ripristinato");};r.readAsText(f);}
+function meseTotale(l,a,m){var t=0;l.forEach(function(x){if(!x.data)return;var d=new Date(x.data);
+ if(d.getFullYear()===a&&d.getMonth()===m)t+=Number(x.importo||0);});return t;}
+function renderChart(){var nomi=["Gen","Feb","Mar","Apr","Mag","Giu","Lug","Ago","Set","Ott","Nov","Dic"],dati=[],max=1,ora=new Date();
+ for(var k=5;k>=0;k--){var d=new Date(ora.getFullYear(),ora.getMonth()-k,1);
+ var inc=meseTotale(db.incassi,d.getFullYear(),d.getMonth()),spe=meseTotale(db.spese,d.getFullYear(),d.getMonth());
+ db.cronologia.forEach(function(c){if(c.mese===chiaveMese(d)){inc+=c.totIncassi;spe+=c.totSpese;}});
+ max=Math.max(max,inc,spe);dati.push({nome:nomi[d.getMonth()],inc:inc,spe:spe});}
+ document.getElementById("chart").innerHTML=dati.map(function(m){
+ return '<div class="month"><div class="bars"><div class="bar inc" style="height:'+Math.max(4,m.inc/max*112)+'px"></div><div class="bar spe" style="height:'+Math.max(4,m.spe/max*112)+'px"></div></div>'+m.nome+'</div>';}).join("");}
+function rigaSpesa(x){return '<div class="row">⛽ <b>'+x.cat+'</b> · '+euro(x.importo)+(x.litri?" · "+x.litri+" L":"")+'<br><span class="muted">'+x.data+' '+(x.note||"")+'</span>'+(x.foto?'<img class="foto" src="'+x.foto+'">':"")+'</div>';}
+function renderCronologia(){
+ document.getElementById("listCronologia").innerHTML=db.cronologia.length?db.cronologia.map(function(c,i){
+ var v=c.viaggi.map(function(x){return '<div class="row">🧭 <b>'+x.cliente+'</b><br><span class="muted">'+x.data+' · '+x.tratta+'</span><br>'+euro(x.prezzo)+' · Pagato: '+x.pagato+'</div>';}).join("");
+ var s=c.spese.map(rigaSpesa).join("");
+ var inc=c.incassi.map(function(x){return '<div class="row">💶 <b>'+x.cliente+'</b> · '+euro(x.importo)+'<br><span class="muted">'+x.data+'</span></div>';}).join("");
+ return '<div class="row"><button onclick="apriMese('+i+')">📅 '+titoloMese(c.mese)+'</button>Incassi: <b>'+euro(c.totIncassi)+'</b><br>Spese: <b>'+euro(c.totSpese)+'</b><br>Guadagno: <b style="color:#f5d76e">'+euro(c.totIncassi-c.totSpese)+'</b> · '+c.totKm+' km<div id="dettaglio'+i+'" class="hidden">'+v+s+inc+'<button class="red" onclick="delMese('+i+')">Cancella questo mese</button></div></div>';}).join(""):
+ '<div class="row muted">Ancora niente.</div>';}
+function render(){var inc=somma(db.incassi,"importo"),spe=somma(db.spese,"importo"),da=0,km=somma(db.viaggi,"km");
+ db.viaggi.forEach(function(x){if(x.pagato==="No")da+=Number(x.prezzo||0);});
+ document.getElementById("balance").textContent=euro(inc-spe);
+ document.getElementById("heroText").textContent=titoloMese(db.meseCorrente)+" · Da incassare: "+euro(da);
+ var perc=Math.min(100,Math.max(0,inc/13000*100));
+ document.getElementById("progressBar").style.width=perc+"%";
+ document.getElementById("obiettivo").textContent="🎯 Obiettivo: "+euro(inc)+" / "+euro(13000)+" ("+Math.round(perc)+"%)";
+ document.getElementById("messaggio").textContent=perc>=100?"🏆 Obiettivo raggiunto!":perc>=75?"🔥 Ci sei quasi!":perc>=50?"💪 Metà strada fatta!":perc>=25?"🚛 Buon ritmo!":inc>0?"🌅 Si parte!":"🚀 Nuovo mese, andiamo a prenderci i 13 mila!";
+ document.getElementById("totals").innerHTML=
+ '<div class="card stat"><small>💶 Incassi</small><b>'+euro(inc)+'</b></div>'+
+ '<div class="card stat"><small>⛽ Spese</small><b>'+euro(spe)+'</b></div>'+
+ '<div class="card stat"><small>🧭 Viaggi</small><b>'+db.viaggi.length+'</b></div>'+
+ '<div class="card stat"><small>🛣️ Km del mese</small><b>'+km+' km</b></div>';
+ renderChart();renderCronologia();
+ var vicine=db.scadenze.filter(function(s){return s.data&&giorni(s.data)<=30;}).sort(function(a,b){return a.data.localeCompare(b.data);});
+ document.getElementById("near").innerHTML=vicine.length?vicine.map(function(s){
+ return '<div class="row '+(giorni(s.data)<0?"bad":"warn")+'"><b>'+s.nome+'</b><br><span class="muted">'+s.data+' · '+giorni(s.data)+' giorni</span></div>';}).join(""):
+ '<span class="muted">Nessuna scadenza entro 30 giorni.</span>';
+ document.getElementById("listViaggi").innerHTML=db.viaggi.map(function(x,i){
+ return '<div class="row"><b>'+x.cliente+'</b> <span class="badge '+(x.pagato==="Si"?"":"no")+'">'+(x.pagato==="Si"?"Pagato":"Da pagare")+'</span><br><span class="muted">'+x.data+' · '+x.tratta+(x.km?" · "+x.km+" km":"")+'</span><br><b>'+euro(x.prezzo)+'</b><button class="gray" onclick="segnaPagato('+i+')">'+(x.pagato==="Si"?"Segna non pagato":"Segna pagato")+'</button><button class="red" onclick="del(\'viaggi\','+i+')">Cancella</button></div>';}).join("");
+ document.getElementById("listSpese").innerHTML=db.spese.map(function(x,i){
+ return rigaSpesa(x).replace('</div>','<button class="red" onclick="del(\'spese\','+i+')">Cancella</button></div>');}).join("");
+ document.getElementById("listIncassi").innerHTML=db.incassi.map(function(x,i){
+ return '<div class="row"><b>'+x.cliente+'</b> · '+euro(x.importo)+'<br><span class="muted">'+x.data+'</span><button class="red" onclick="del(\'incassi\','+i+')">Cancella</button></div>';}).join("");
+ document.getElementById("listScadenze").innerHTML=db.scadenze.map(function(x,i){
+ return '<div class="row"><b>'+x.nome+'</b><br><span class="muted">'+(x.data||"Data da mettere")+(x.data?" · "+giorni(x.data)+" giorni":"")+'</span><br>'+(x.importo?euro(x.importo):"")+'<button onclick="modificaScadenza('+i+')">Modifica</button><button class="gray" onclick="fatto('+i+')">Fatto</button><button class="red" onclick="del(\'scadenze\','+i+')">Cancella</button></div>';}).join("");}
+render();controlla();
+</script>
+</body>
+</html>
