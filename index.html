@@ -32,8 +32,8 @@ h1{font-size:24px;margin:0;letter-spacing:1px;background:linear-gradient(90deg,#
 .card{background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.035));border:2px solid #f5d76e;border-radius:26px;padding:17px;margin:14px 0;animation:bordo 5s linear infinite}
 .stat{margin:0}.stat small{color:#d6d3d1;font-weight:700}.stat b{display:block;font-size:22px;margin-top:7px}
 h2{font-size:18px;margin:2px 0 14px;color:#f5d76e}
-input,select,button{width:100%;padding:15px;margin:6px 0;border-radius:17px;border:0;font-size:16px;font-family:inherit}
-input,select{background:rgba(0,0,0,.55);color:#fff;border:1px solid rgba(245,215,110,.4);outline:none}
+input,select,textarea,button{width:100%;padding:15px;margin:6px 0;border-radius:17px;border:0;font-size:16px;font-family:inherit}
+input,select,textarea{background:rgba(0,0,0,.55);color:#fff;border:1px solid rgba(245,215,110,.4);outline:none}
 button{background:linear-gradient(90deg,#b45309,#f5d76e,#ff2d95,#00d4ff,#f5d76e);background-size:300% 100%;animation:colori 5s linear infinite;color:#111;font-weight:900}
 button:active{transform:scale(.98)}
 .red{background:rgba(220,38,38,.16);color:#fca5a5;border:1px solid rgba(248,113,113,.3);animation:none}
@@ -72,7 +72,7 @@ button:active{transform:scale(.98)}
 <img id="antFoto" class="foto">
 <div id="antPasso1">
 <div class="row" id="antTesto"></div>
-<label class="muted">Posto</label><input id="antLuogo">
+<label class="muted">Posto</label><textarea id="antLuogo" rows="4"></textarea>
 <label class="muted">Data</label><input type="date" id="antData">
 <label class="muted">Ora</label><input type="time" id="antOra">
 <label class="muted">Importo €</label><input type="number" step="0.01" id="antImporto">
@@ -120,18 +120,24 @@ button:active{transform:scale(.98)}
 <button onclick="addViaggio()">Salva viaggio</button><div id="listViaggi"></div></section>
 
 <section id="spese" class="card hidden"><h2>⛽ Nuova spesa</h2>
-<input type="date" id="sData">
+<div class="row">✍️ <b>Non hai la ricevuta?</b><br><span class="muted">Compila a mano qui sotto e premi Salva spesa. La foto non è obbligatoria.</span></div>
+<label class="muted">Data</label><input type="date" id="sData">
+<label class="muted">Categoria</label>
 <select id="sCat"><option>Carburante</option><option>Autostrada</option><option>Manutenzione</option><option>Gomme</option><option>Assicurazione</option><option>Altro</option></select>
-<input type="number" step="0.01" id="sImporto" placeholder="Importo €">
-<input type="number" step="0.01" id="sLitri" placeholder="Litri gasolio, se carburante">
-<input id="sNote" placeholder="Note">
-<input id="sLuogo" placeholder="Posto / distributore">
-<input type="time" id="sOra">
-<label class="muted">📸 Foto ricevuta, la leggo io:</label>
-<input type="file" id="sFoto" accept="image/*" capture="environment" onchange="leggiRicevuta(this)">
+<label class="muted">Importo €</label><input type="number" step="0.01" id="sImporto" placeholder="Esempio 100">
+<label class="muted">Litri, se carburante</label><input type="number" step="0.01" id="sLitri" placeholder="Esempio 55">
+<label class="muted">Posto / distributore</label>
+<textarea id="sLuogo" rows="3" placeholder="Esempio ENI Castenedolo"></textarea>
+<label class="muted">Ora</label><input type="time" id="sOra">
+<label class="muted">Note, facoltative</label><input id="sNote" placeholder="Note">
+<div class="row">🧾 <b>Hai la ricevuta?</b><br><span class="muted">Fai la foto o prendila dalla galleria, la leggo io e compilo tutto.</span>
+<button type="button" onclick="document.getElementById('sFotoCamera').click()">📸 Fai la foto</button>
+<button type="button" class="gray" onclick="document.getElementById('sFotoGalleria').click()">🖼️ Scegli dalla galleria</button>
+<input type="file" id="sFotoCamera" accept="image/*" capture="environment" onchange="leggiRicevuta(this)" class="hidden">
+<input type="file" id="sFotoGalleria" accept="image/*" onchange="leggiRicevuta(this)" class="hidden">
 <img id="sFotoPreview" class="foto hidden">
-<div id="ocrStato" class="muted"></div>
-<button onclick="addSpesa()">Salva spesa</button><div id="listSpese"></div></section>
+<div id="ocrStato" class="muted"></div></div>
+<button onclick="addSpesa()">✅ Salva spesa</button><div id="listSpese"></div></section>
 
 <section id="incassi" class="card hidden"><h2>💶 Nuovo incasso</h2>
 <input type="date" id="iData"><input id="iCliente" placeholder="Cliente">
@@ -223,16 +229,14 @@ function leggiRicevuta(input){
    var ora="";
    var mO=pulito.match(/\b([01]?\d|2[0-3])[:.]([0-5]\d)(?::[0-5]\d)?\b/);
    if(mO)ora=String(mO[1]).padStart(2,'0')+':'+mO[2];
-   var marche=['ENI','AGIP','Q8','TAMOIL','ESSO','SHELL','TOTAL','ERG','API','REPSOL','AUTOGRILL','ITALIANA PETROLI','IP'];
    var luogo="";
-   for(var i=0;i<marche.length;i++){
-     if(pulito.toUpperCase().indexOf(marche[i])>-1){luogo=marche[i];break;}
+   var intestazione=[];
+   for(var j=0;j<righe.length&&intestazione.length<8;j++){
+     var riga=righe[j];
+     if(/ricevuta cliente|diesel|gasolio|totale|importo/i.test(riga))break;
+     if(riga.length>2)intestazione.push(riga);
    }
-   if(!luogo){
-     for(var j=0;j<Math.min(5,righe.length);j++){
-       if(/[A-Za-z]{4,}/.test(righe[j])&&!/\d{4,}/.test(righe[j])){luogo=righe[j];break;}
-     }
-   }
+   luogo=intestazione.join(' - ');
    document.getElementById('antFoto').src=fotoRicevuta;
    document.getElementById('antLuogo').value=luogo;
    document.getElementById('antData').value=data||new Date().toISOString().slice(0,10);
@@ -248,7 +252,7 @@ function leggiRicevuta(input){
    document.getElementById('anteprima').style.display='flex';
    document.getElementById('ocrStato').textContent="";
   }).catch(function(){
-   document.getElementById('ocrStato').textContent="Non riesco a leggerla bene, riprova con più luce e foto dritta. La foto resta allegata.";
+   document.getElementById('ocrStato').textContent="Non riesco a leggerla bene, riprova con più luce e foto dritta. La foto resta allegata, puoi compilare a mano.";
   });
  };
  img.src=URL.createObjectURL(f);
@@ -325,13 +329,17 @@ function addViaggio(){
  db.viaggi.unshift(x);save();alert("Viaggio salvato");
 }
 function addSpesa(){
- var x={};x.data=val("sData");x.cat=val("sCat");x.importo=val("sImporto");
+ if(!val("sImporto")){alert("Metti almeno l'importo");return;}
+ var x={};x.data=val("sData")||new Date().toISOString().slice(0,10);x.cat=val("sCat");x.importo=val("sImporto");
  x.litri=val("sLitri");x.note=val("sNote");x.foto=fotoRicevuta;
  x.luogo=val("sLuogo");x.ora=val("sOra");
  db.spese.unshift(x);
- fotoRicevuta="";document.getElementById('sFoto').value="";
+ var avevaFoto=!!fotoRicevuta;
+ fotoRicevuta="";
+ document.getElementById('sFotoCamera').value="";
+ document.getElementById('sFotoGalleria').value="";
  document.getElementById('sFotoPreview').classList.add('hidden');
- save();alert("Spesa salvata con ricevuta 🧾");
+ save();alert(avevaFoto?"Spesa salvata con ricevuta 🧾":"Spesa salvata senza foto ✅");
 }
 function addIncasso(){
  var x={};x.data=val("iData");x.cliente=val("iCliente");x.importo=val("iImporto");
